@@ -1,17 +1,29 @@
 import { inflateRawSync } from "node:zlib";
-import type { Book } from "./bible";
+import type { Book, Verse } from "./bible";
+import { PSALM_TITLES } from "./psalm-titles";
 
 /**
- * Prints God's covenant name the way King James Bibles do in the Old Testament:
- * LORD (and GOD, JEHOVAH) in capitals where the Hebrew has the name Jehovah,
- * and ordinary "Lord" and "God" where it does not.
+ * Brings our King James text into line with the standard 1769 text, using the public-domain
+ * King James text at eBible.org as the model while the site is being built.
  *
- * The capitals are copied, word for word, from the public-domain King James text at eBible.org
- * while the site is being built. This never stops the build: if that text can't be downloaded,
- * or a verse doesn't line up with ours, the verse simply keeps its ordinary wording.
- * Only the Old Testament is changed.
+ * Step 1: old spellings, hyphens and spacing (Beth-el, any thing, to day, shew, cloke) and
+ *         places where our text has a wrong or missing word are copied from the model.
+ *         Punctuation and capital letters are left alone by this step.
+ * Step 2: God's covenant name is printed as LORD (and GOD, JEHOVAH) in capitals where the
+ *         model has it: in the Old Testament, and in four New Testament verses that quote it
+ *         (Matthew 22:44, Mark 12:36, Luke 20:42, Acts 2:34).
+ *
+ * This never stops the build: if the model can't be downloaded, doesn't look like the whole
+ * Bible, or a verse doesn't line up closely, that verse (or the whole step) is skipped and the
+ * text stays as it is.
  */
 const SECOND = "https://ebible.org/Scriptures/eng-kjv2006_vpl.zip";
+
+/** New Testament verses that quote the Old Testament's covenant name. Book web-address name, chapter, verse. */
+const NT_LORD_VERSES = new Set(["matthew|22|44", "mark|12|36", "luke|20|42", "acts|2|34"]);
+
+/** If step 1 would change more verses than this, something is wrong with the model: skip step 1. */
+const MAX_SPELLING_EDITS = 2500;
 
 function readZipText(buf: Buffer): string {
   let end = -1;
@@ -58,7 +70,78 @@ function cleanTheirs(s: string): string {
     .trim();
 }
 
-const key = (w: string) => w.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+const straight = (w: string) => w.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+const NOT_LETTER = /[^A-Za-z0-9\u00C0-\u024F]/g;
+const letters = (s: string) => s.replace(NOT_LETTER, "");
+
+type Kind = "joins" | "words" | "punct" | "caps";
+
+/** What kind of difference is this stretch of words? */
+function classify(o: string, t: string): Kind {
+  if (letters(o) === letters(t)) {
+    const joined = o.split(" ").length !== t.split(" ").length || /-/.test(o) !== /-/.test(t);
+    return joined ? "joins" : "punct";
+  }
+  if (letters(o).toLowerCase() === letters(t).toLowerCase()) return "caps";
+  return "words";
+}
+
+/** Copies theirs over ours for one stretch only if it's a spelling, hyphen, spacing or word difference. */
+function settle(po: string[], pt: string[], out: string[]): number {
+  if (!po.length && !pt.length) return 0;
+  const kind = classify(po.join(" "), pt.join(" "));
+  if (kind === "joins" || kind === "words") {
+    out.push(...pt);
+    return Math.max(po.length, pt.length);
+  }
+  out.push(...po);
+  return 0;
+}
+
+/** Compares the two verses word by word and takes their spelling, hyphens, spacing and words (not punctuation or capitals). */
+function adopt(ours: string, theirs: string): string {
+  const a = ours.split(" ");
+  const b = theirs.split(" ");
+  const an = a.map(straight);
+  const bn = b.map(straight);
+  const n = a.length;
+  const m = b.length;
+  const dp: Uint16Array[] = [];
+  for (let i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = an[i] === bn[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const out: string[] = [];
+  let po: string[] = [];
+  let pt: string[] = [];
+  let changed = 0;
+  let i = 0;
+  let j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && an[i] === bn[j]) {
+      changed += settle(po, pt, out);
+      po = [];
+      pt = [];
+      out.push(a[i]);
+      i++;
+      j++;
+    } else if (j < m && (i >= n || dp[i][j + 1] >= dp[i + 1][j])) {
+      pt.push(b[j]);
+      j++;
+    } else {
+      po.push(a[i]);
+      i++;
+    }
+  }
+  changed += settle(po, pt, out);
+  // If more than half the verse would change, the two verses don't line up well: leave it alone.
+  if (changed * 2 > n) return ours;
+  return out.join(" ");
+}
+
+const key = (w: string) => straight(w).toLowerCase();
 
 /** Gives our word the capitals their matching word has. */
 function carry(ours: string, theirs: string): string {
@@ -82,7 +165,7 @@ function capitalize(ours: string, theirs: string): string {
   return ow.join(" ");
 }
 
-export async function applyCovenantCapitals(books: Book[]): Promise<void> {
+export async function matchStandardText(books: Book[]): Promise<void> {
   try {
     const res = await fetch(SECOND);
     if (!res.ok) return;
@@ -103,10 +186,34 @@ export async function applyCovenantCapitals(books: Book[]): Promise<void> {
     }
     if (codeOrder.length < 66) return; // not the whole Bible: change nothing
 
+    // Step 1: spellings, hyphens, spacing and wrong or missing words.
+    const edits: { v: Verse; text: string }[] = [];
     books.forEach((b, bi) => {
-      if (b.testament !== "OT") return;
       for (const c of b.chapters) {
         for (const v of c.verses) {
+          let t = theirs.get(`${bi}|${c.number}|${v.number}`);
+          if (!t) continue;
+          // We show Psalm titles as headings, so take the title off the front of their verse 1.
+          if (b.slug === "psalms" && v.number === 1) {
+            const title = PSALM_TITLES[c.number];
+            if (title) {
+              if (!t.startsWith(title)) continue;
+              t = t.slice(title.length).trim();
+            }
+          }
+          if (v.text === t) continue;
+          const next = adopt(v.text, t);
+          if (next !== v.text) edits.push({ v, text: next });
+        }
+      }
+    });
+    if (edits.length <= MAX_SPELLING_EDITS) for (const e of edits) e.v.text = e.text;
+
+    // Step 2: LORD in capitals.
+    books.forEach((b, bi) => {
+      for (const c of b.chapters) {
+        for (const v of c.verses) {
+          if (b.testament !== "OT" && !NT_LORD_VERSES.has(`${b.slug}|${c.number}|${v.number}`)) continue;
           const t = theirs.get(`${bi}|${c.number}|${v.number}`);
           if (!t || !/\b(?:LORD|GOD|JEHOVAH)\b/.test(t)) continue;
           v.text = capitalize(v.text, t);
@@ -117,3 +224,6 @@ export async function applyCovenantCapitals(books: Book[]): Promise<void> {
     // Any problem: leave the text exactly as it is.
   }
 }
+
+/** The old name for this step, kept so the Bible loader doesn't need to change. */
+export const applyCovenantCapitals = matchStandardText;
