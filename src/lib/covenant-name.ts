@@ -120,7 +120,7 @@ function settle(po: string[], pt: string[], out: string[], allowNames = true): n
 }
 
 /** Compares the two verses word by word and takes their spelling, hyphens, spacing and words (not punctuation or capitals). */
-function adopt(ours: string, theirs: string): string {
+function adopt(ours: string, theirs: string, allowNames = true): string {
   const a = ours.split(" ");
   const b = theirs.split(" ");
   const an = a.map(straight);
