@@ -223,7 +223,8 @@ export async function matchStandardText(books: Book[]): Promise<void> {
             }
           }
           if (v.text === t) continue;
-          const next = adopt(v.text, t);
+          const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(`${b.slug}|${c.number}|${v.number}`);
+          const next = adopt(v.text, t, allowNames);
           if (next !== v.text) edits.push({ v, text: next });
         }
       }
