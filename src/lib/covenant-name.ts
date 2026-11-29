@@ -156,7 +156,7 @@ function adopt(ours: string, theirs: string, allowNames = true): string {
       i++;
     }
   }
-  changed += settle(po, pt, out);
+  changed += settle(po, pt, out, allowNames);
   // If more than half the verse would change, the two verses don't line up well: leave it alone.
   if (changed * 2 > n) return ours;
   return out.join(" ");
