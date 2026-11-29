@@ -76,7 +76,8 @@ async function fetchAndCheck(): Promise<Book[]> {
  * If the word isn't there (because the source was fixed), nothing changes.
  * To correct another verse, add a line: the book's web-address name, chapter, verse, the word now shown, and the word it should be.
  */
-const CORRECTIONS: { book: string; chapter: number; verse: number; from: string; to: string }[] = [
+type Correction = { book: string; chapter: number; verse: number; from: string; to: string };
+const CORRECTIONS: Correction[] = [
   { book: "philippians", chapter: 4, verse: 4, from: "always", to: "alway" },
   { book: "matthew", chapter: 28, verse: 20, from: "always", to: "alway" },
   { book: "psalms", chapter: 9, verse: 18, from: "always", to: "alway" },
