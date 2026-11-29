@@ -8,7 +8,8 @@ import { PSALM_TITLES } from "./psalm-titles";
  *
  * Step 1: old spellings, hyphens and spacing (Beth-el, any thing, to day, shew, cloke) and
  *         places where our text has a wrong or missing word are copied from the model.
- *         Punctuation and capital letters are left alone by this step.
+ *         Capital letters (except all-capital inscriptions), apostrophe placement and parentheses are
+ *         copied too. Commas, colons, semicolons and periods are left alone.
  * Step 2: God's covenant name is printed as LORD (and GOD, JEHOVAH) in capitals where the
  *         model has it: in the Old Testament, and in four New Testament verses that quote it
  *         (Matthew 22:44, Mark 12:36, Luke 20:42, Acts 2:34).
