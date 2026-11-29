@@ -162,7 +162,7 @@ function adopt(ours: string, theirs: string, allowNames = true): string {
   return out.join(" ");
 }
 
-const key = (w: string) => straight(w).toLowerCase();
+const key = (w: string) => letters(straight(w)).toLowerCase();
 
 /** Gives our word the capitals their matching word has. */
 function carry(ours: string, theirs: string): string {
