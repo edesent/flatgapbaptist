@@ -86,11 +86,32 @@ function classify(o: string, t: string): Kind {
   return "words";
 }
 
-/** Copies theirs over ours for one stretch only if it's a spelling, hyphen, spacing or word difference. */
-function settle(po: string[], pt: string[], out: string[]): number {
+/** Does this stretch of their text contain a word printed entirely in capitals (an inscription such as MENE or KING OF KINGS)? LORD, GOD and JEHOVAH don't count. */
+function hasShout(words: string[]): boolean {
+  return words.some((w) => {
+    const l = letters(w);
+    return l.length >= 2 && l === l.toUpperCase() && !/^(?:LORD|GOD|JEHOVAH)$/.test(l);
+  });
+}
+
+const hasName = (words: string[]) => words.some((w) => /\b(?:LORD|GOD|JEHOVAH)\b/.test(w));
+
+/**
+ * Decides, for one stretch where the two verses differ, whether to take theirs.
+ * Taken: spelling, hyphens, spacing, wrong or missing words, capital letters (except all-capital inscriptions,
+ * and except LORD/GOD where we don't print the covenant name in capitals), apostrophe placement
+ * (their's to theirs, Zebedees to Zebedee's), and parentheses.
+ * Left alone: commas, colons, semicolons and periods.
+ */
+function settle(po: string[], pt: string[], out: string[], allowNames = true): number {
   if (!po.length && !pt.length) return 0;
-  const kind = classify(po.join(" "), pt.join(" "));
-  if (kind === "joins" || kind === "words") {
+  const o = po.join(" ");
+  const t = pt.join(" ");
+  const kind = classify(o, t);
+  let take = kind === "joins" || kind === "words";
+  if (kind === "caps") take = !hasShout(pt) && (allowNames || !hasName(pt));
+  if (kind === "punct") take = o.replace(/'/g, "") === t.replace(/'/g, "") || o.replace(/[()]/g, "") === t.replace(/[()]/g, "");
+  if (take) {
     out.push(...pt);
     return Math.max(po.length, pt.length);
   }
