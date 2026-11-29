@@ -141,8 +141,18 @@ const CORRECTIONS: Correction[] = [
   { book: "luke", chapter: 2, verse: 21, from: "Jesus", to: "JESUS" },
 ];
 
-function applyCorrections(books: Book[]): void {
-  for (const c of CORRECTIONS) {
+/**
+ * Hand corrections applied last, after the text has been brought into line with the second King James text.
+ * These keep the older 1769 spelling "publick" where the second text uses the modern "public".
+ */
+const FINAL_CORRECTIONS: Correction[] = [
+  { book: "matthew", chapter: 1, verse: 19, from: "public", to: "publick" },
+  { book: "acts", chapter: 18, verse: 28, from: "publicly", to: "publickly" },
+  { book: "acts", chapter: 20, verse: 20, from: "publicly", to: "publickly" },
+];
+
+function applyCorrections(books: Book[], list: Correction[]): void {
+  for (const c of list) {
     const verse = books
       .find((b) => b.slug === c.book)
       ?.chapters.find((ch) => ch.number === c.chapter)
