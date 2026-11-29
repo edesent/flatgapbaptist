@@ -64,8 +64,9 @@ async function fetchAndCheck(): Promise<Book[]> {
       .sort((x, y) => x.number - y.number),
   }));
 
-  applyCorrections(books);
+  applyCorrections(books, CORRECTIONS);
   await applyCovenantCapitals(books);
+  applyCorrections(books, FINAL_CORRECTIONS);
   check(books);
   return books;
 }
