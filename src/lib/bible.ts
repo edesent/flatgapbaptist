@@ -134,6 +134,10 @@ const CORRECTIONS: { book: string; chapter: number; verse: number; from: string;
   { book: "mark", chapter: 12, verse: 7, from: "ours.'", to: "ours." },
   { book: "exodus", chapter: 32, verse: 32, from: "sin--;", to: "sin\u2014;" },
   { book: "psalms", chapter: 7, verse: 3, from: "God, If I", to: "God, if I" },
+  { book: "matthew", chapter: 1, verse: 21, from: "Jesus", to: "JESUS" },
+  { book: "matthew", chapter: 1, verse: 25, from: "Jesus", to: "JESUS" },
+  { book: "luke", chapter: 1, verse: 31, from: "Jesus", to: "JESUS" },
+  { book: "luke", chapter: 2, verse: 21, from: "Jesus", to: "JESUS" },
 ];
 
 function applyCorrections(books: Book[]): void {
