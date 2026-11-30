@@ -119,7 +119,7 @@ const hasName = (words: string[]) => words.some((w) => /\b(?:LORD|GOD|JEHOVAH)\b
  * (their's to theirs, Zebedees to Zebedee's), and parentheses.
  * Left alone: commas, colons, semicolons and periods.
  */
-function settle(po: string[], pt: string[], out: string[], allowNames = true): number {
+function settle(po: string[], pt: string[], out: string[], allowNames = true, allowShout = false): number {
   if (!po.length && !pt.length) return 0;
   const o = po.join(" ");
   const t = pt.join(" ");
