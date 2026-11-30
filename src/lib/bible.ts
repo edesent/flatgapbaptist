@@ -67,6 +67,7 @@ async function fetchAndCheck(): Promise<Book[]> {
   applyCorrections(books, CORRECTIONS);
   await applyCovenantCapitals(books);
   applyCorrections(books, FINAL_CORRECTIONS);
+  applyAllCapsLines(books);
   check(books);
   return books;
 }
