@@ -116,8 +116,9 @@ const hasName = (words: string[]) => words.some((w) => /\b(?:LORD|GOD|JEHOVAH)\b
  * Decides, for one stretch where the two verses differ, whether to take theirs.
  * Taken: spelling, hyphens, spacing, wrong or missing words, capital letters (except all-capital inscriptions,
  * and except LORD/GOD where we don't print the covenant name in capitals), apostrophe placement
- * (their's to theirs, Zebedees to Zebedee's), and parentheses.
- * Left alone: commas, colons, semicolons and periods.
+ * (their's to theirs, Zebedees to Zebedee's), parentheses, and a period, colon, semicolon, question mark or
+ * exclamation point that is missing altogether from our text.
+ * Left alone: other comma, colon, semicolon and period differences (those vary between printings).
  */
 function settle(po: string[], pt: string[], out: string[], allowNames = true, allowShout = false): number {
   if (!po.length && !pt.length) return 0;
