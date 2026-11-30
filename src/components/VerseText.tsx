@@ -1,5 +1,9 @@
-/** God's covenant name (LORD, and GOD or JEHOVAH where they stand for it) is set in slightly smaller capitals, as in a printed KJV. */
-const NAMES = /\b(LORD|GOD|JEHOVAH)\b/;
+/**
+ * Words printed entirely in capitals are set in slightly smaller capitals, as in a printed KJV. That covers God's covenant name
+ * (LORD, and GOD or JEHOVAH where they stand for it) and inscriptions such as HOLINESS TO THE LORD or I AM THAT I AM.
+ * A whole stretch of capital words is treated as one piece, so every letter in it is the same size.
+ */
+const NAMES = /\b((?:[A-Z]{2,}|I(?=[ ]+[A-Z]{2,}))(?:[ ,;:'\u2019-]+(?:[A-Z]{2,}|[A-Z](?=[ ,;:'\u2019-]+[A-Z]{2,})))*)\b/;
 
 export function withNames(s: string) {
   return s.split(NAMES).map((piece, j) =>
