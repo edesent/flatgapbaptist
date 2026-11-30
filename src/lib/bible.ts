@@ -156,6 +156,35 @@ const FINAL_CORRECTIONS: Correction[] = [
   { book: "daniel", chapter: 5, verse: 28, from: "Peres", to: "PERES" },
 ];
 
+/** Matches these words in order, whatever capitals or punctuation our text has between them. */
+const words = (s: string) => s.split(" ").join("[^A-Za-z]+");
+
+/** Lines printed entirely in capitals in a King James Bible (inscriptions and the like). */
+const ALL_CAPS_LINES: { book: string; chapter: number; verse: number; pattern: string }[] = [
+  { book: "exodus", chapter: 3, verse: 14, pattern: words("I Am That I Am") },
+  { book: "exodus", chapter: 3, verse: 14, pattern: "I[^A-Za-z]+Am(?=[^A-Za-z]+hath[^A-Za-z]+sent)" },
+  { book: "exodus", chapter: 28, verse: 36, pattern: words("Holiness To The Lord") },
+  { book: "exodus", chapter: 39, verse: 30, pattern: words("Holiness To The Lord") },
+  { book: "zechariah", chapter: 14, verse: 20, pattern: words("Holiness Unto The Lord") },
+  { book: "matthew", chapter: 27, verse: 37, pattern: words("This Is Jesus The King Of The Jews") },
+  { book: "mark", chapter: 15, verse: 26, pattern: words("The King Of The Jews") },
+  { book: "luke", chapter: 23, verse: 38, pattern: words("This Is The King Of The Jews") },
+  { book: "john", chapter: 19, verse: 19, pattern: words("Jesus Of Nazareth The King Of The Jews") },
+  { book: "acts", chapter: 17, verse: 23, pattern: words("To The Unknown God") },
+  { book: "revelation", chapter: 17, verse: 5, pattern: words("Mystery Babylon The Great The Mother Of Harlots And Abominations Of The Earth") },
+  { book: "revelation", chapter: 19, verse: 16, pattern: words("King Of Kings And Lord Of Lords") },
+];
+
+function applyAllCapsLines(books: Book[]): void {
+  for (const c of ALL_CAPS_LINES) {
+    const verse = books
+      .find((b) => b.slug === c.book)
+      ?.chapters.find((ch) => ch.number === c.chapter)
+      ?.verses.find((v) => v.number === c.verse);
+    if (verse) verse.text = verse.text.replace(new RegExp(c.pattern, "i"), (m) => m.toUpperCase());
+  }
+}
+
 function applyCorrections(books: Book[], list: Correction[]): void {
   for (const c of list) {
     const verse = books
