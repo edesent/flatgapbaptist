@@ -240,8 +240,10 @@ export async function matchStandardText(books: Book[]): Promise<void> {
             }
           }
           if (v.text === t) continue;
-          const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(`${b.slug}|${c.number}|${v.number}`);
-          const next = adopt(v.text, t, allowNames);
+          const ref = `${b.slug}|${c.number}|${v.number}`;
+          const allowShout = ALL_CAPS_VERSES.has(ref);
+          const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(ref) || allowShout;
+          const next = adopt(v.text, t, allowNames, allowShout);
           if (next !== v.text) edits.push({ v, text: next });
         }
       }
