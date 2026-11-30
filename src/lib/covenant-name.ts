@@ -125,7 +125,7 @@ function settle(po: string[], pt: string[], out: string[], allowNames = true, al
   const t = pt.join(" ");
   const kind = classify(o, t);
   let take = kind === "joins" || kind === "words";
-  if (kind === "caps") take = !hasShout(pt) && (allowNames || !hasName(pt));
+  if (kind === "caps") take = (allowShout || !hasShout(pt)) && (allowNames || !hasName(pt));
   if (kind === "punct") take = o.replace(/'/g, "") === t.replace(/'/g, "") || o.replace(/[()]/g, "") === t.replace(/[()]/g, "");
   if (take) {
     out.push(...pt);
