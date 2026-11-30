@@ -172,9 +172,10 @@ function adopt(ours: string, theirs: string, allowNames = true, allowShout = fal
       i++;
     }
   }
-  changed += settle(po, pt, out, allowNames);
+  changed += settle(po, pt, out, allowNames, allowShout);
   // If more than half the verse would change, the two verses don't line up well: leave it alone.
-  if (changed * 2 > n) return ours;
+  // (The listed all-capital verses are exempt: a line in capitals changes many words by design.)
+  if (!allowShout && changed * 2 > n) return ours;
   return out.join(" ");
 }
 
