@@ -158,7 +158,7 @@ function adopt(ours: string, theirs: string, allowNames = true, allowShout = fal
   let j = 0;
   while (i < n || j < m) {
     if (i < n && j < m && an[i] === bn[j]) {
-      changed += settle(po, pt, out, allowNames);
+      changed += settle(po, pt, out, allowNames, allowShout);
       po = [];
       pt = [];
       out.push(a[i]);
