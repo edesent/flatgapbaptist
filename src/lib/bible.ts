@@ -150,6 +150,10 @@ const FINAL_CORRECTIONS: Correction[] = [
   { book: "matthew", chapter: 1, verse: 19, from: "public", to: "publick" },
   { book: "acts", chapter: 18, verse: 28, from: "publicly", to: "publickly" },
   { book: "acts", chapter: 20, verse: 20, from: "publicly", to: "publickly" },
+  { book: "daniel", chapter: 5, verse: 25, from: "Mene, Mene, Tekel, Upharsin", to: "MENE, MENE, TEKEL, UPHARSIN" },
+  { book: "daniel", chapter: 5, verse: 26, from: "Mene", to: "MENE" },
+  { book: "daniel", chapter: 5, verse: 27, from: "Tekel", to: "TEKEL" },
+  { book: "daniel", chapter: 5, verse: 28, from: "Peres", to: "PERES" },
 ];
 
 function applyCorrections(books: Book[], list: Correction[]): void {
