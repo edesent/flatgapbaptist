@@ -23,6 +23,21 @@ const SECOND = "https://ebible.org/Scriptures/eng-kjv2006_vpl.zip";
 /** New Testament verses that quote the Old Testament's covenant name. Book web-address name, chapter, verse. */
 const NT_LORD_VERSES = new Set(["matthew|22|44", "mark|12|36", "luke|20|42", "acts|2|34"]);
 
+/** Verses with a line printed entirely in capitals (inscriptions and the like), copied with their capitals. Book web-address name, chapter, verse. */
+const ALL_CAPS_VERSES = new Set([
+  "exodus|3|14",
+  "exodus|28|36",
+  "exodus|39|30",
+  "zechariah|14|20",
+  "matthew|27|37",
+  "mark|15|26",
+  "luke|23|38",
+  "john|19|19",
+  "acts|17|23",
+  "revelation|17|5",
+  "revelation|19|16",
+]);
+
 /** If step 1 would change more verses than this, something is wrong with the model: skip step 1. */
 const MAX_SPELLING_EDITS = 2500;
 
