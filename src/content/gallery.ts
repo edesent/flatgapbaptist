@@ -42,6 +42,15 @@ function arrange(photos: GalleryPhoto[], front: number[], remove: number[] = [])
   return [...first, ...chosen, ...rest];
 }
 
+/** Moves the photo at number `from` to just after the photo at number `after` (both counted from 1). */
+function moveAfter(photos: GalleryPhoto[], from: number, after: number): GalleryPhoto[] {
+  const item = photos[from - 1];
+  if (!item || from === after) return photos;
+  const rest = photos.filter((_, i) => i !== from - 1);
+  const at = after > from ? after - 1 : after;
+  return [...rest.slice(0, at), item, ...rest.slice(at)];
+}
+
 // Pastor Eric uploaded these in December 2026, in the order he chose them (the first is the album's cover).
 const CHRISTMAS_FILES = [
   "christmas-advent-2026-fun.jpg",
