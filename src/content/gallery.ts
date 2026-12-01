@@ -22,6 +22,13 @@ function range(start: number, end: number, alt: string): GalleryPhoto[] {
   return out;
 }
 
+/** Moves the nth photo (counting from 1) to the front; it becomes the album's cover and first photo. */
+function coverFirst(photos: GalleryPhoto[], n: number): GalleryPhoto[] {
+  const i = n - 1;
+  if (i <= 0 || i >= photos.length) return photos;
+  return [photos[i], ...photos.slice(0, i), ...photos.slice(i + 1)];
+}
+
 // Pastor Eric uploaded these in December 2026, in the order he chose them (the first is the album's cover).
 const CHRISTMAS_FILES = [
   "christmas-advent-2026-fun.jpg",
