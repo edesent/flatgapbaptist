@@ -136,11 +136,11 @@ function settle(po: string[], pt: string[], out: string[], allowNames = true, al
   if (kind === "caps") take = (allowShout || !hasShout(pt)) && (allowNames || !hasName(pt));
   if (kind === "punct") {
     const noMarks = !/[^A-Za-z0-9\u00C0-\u024F\s'-]/.test(o); // our words have no punctuation at all (apostrophes and hyphens aside)
-    const addsSentenceMark = /[.;:!?]/.test(t); // while theirs ends a sentence or clause there
+    const addsMark = /[.,;:!?]/.test(t); // while theirs has a comma or sentence mark there
     take =
       o.replace(/'/g, "") === t.replace(/'/g, "") ||
       o.replace(/[()]/g, "") === t.replace(/[()]/g, "") ||
-      (noMarks && addsSentenceMark);
+      (noMarks && addsMark);
   }
   if (take) {
     out.push(...pt);
