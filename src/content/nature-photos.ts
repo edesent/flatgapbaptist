@@ -152,4 +152,28 @@ export const naturePhotos: NaturePhoto[] = [
     creditUrl: "https://www.fws.gov/media/moosehorn-nwr",
     ...GOV,
   },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/2482/75331_0192_RedRiverGorgeCliffs.jpg",
+    alt: "Golden cliffs of the Red River Gorge above forest just beginning to turn for autumn, in Daniel Boone National Forest, Kentucky",
+    title: "Cliffs of the Red River Gorge",
+    credit: "A. E. Crane, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/75331",
+    ...PUBLIC,
+  },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/2482/75282_0194_SkyBridgeTrailInFall.jpg",
+    alt: "Fiery red hardwood trees along the trail to Sky Bridge in the Red River Gorge, Kentucky",
+    title: "Fall on Sky Bridge Trail",
+    credit: "A. E. Crane, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/75282",
+    ...PUBLIC,
+  },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/2482/75330_0190_ViewFromGeologicalOverlookOnSkyBridgeRoad.jpg",
+    alt: "Forested ridges and gorges seen from a geological overlook on the road to Sky Bridge, Red River Gorge, Kentucky",
+    title: "View from Geological Overlook",
+    credit: "A. E. Crane, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/75330",
+    ...PUBLIC,
+  },
 ];
