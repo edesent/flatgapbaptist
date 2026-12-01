@@ -115,7 +115,7 @@ export const albums: Album[] = [
     slug: "trunk-or-treat-2026",
     title: "Trunk Or Treat 2026",
     description: "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026.",
-    photos: coverFirst([...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026")], 11),
+    photos: moveAfter(coverFirst([...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026")], 11), 7, 15),
   },
   {
     slug: "congregation-and-fellowship-2026",
