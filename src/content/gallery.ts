@@ -102,6 +102,12 @@ const CHRISTMAS_FILES = [
   "christmas-advent-2026-manger.jpg",
   "christmas-advent-2026-phyliss.jpg",
   "christmas-advent-2026.jpg",
+  // Added a few days later, in the order he chose them.
+  "christmas-advent-2026-1.jpg",
+  "christmas-advent-2026-2.jpg",
+  "christmas-advent-2026-3.jpg",
+  "christmas-advent-2026-5.jpg",
+  "christmas-ad-vent-2026-4.jpg",
 ];
 
 export const albums: Album[] = [
