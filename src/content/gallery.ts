@@ -29,6 +29,19 @@ function coverFirst(photos: GalleryPhoto[], n: number): GalleryPhoto[] {
   return [photos[i], ...photos.slice(0, i), ...photos.slice(i + 1)];
 }
 
+/**
+ * Keeps the first photo first, then puts the photos at the numbers in `front` next, in that order
+ * (numbers count from 1 in the order the album had before this step), leaves out the numbers in `remove`,
+ * and keeps every other photo after them in its current order.
+ */
+function arrange(photos: GalleryPhoto[], front: number[], remove: number[] = []): GalleryPhoto[] {
+  const placed = new Set([...front, ...remove]);
+  const first = placed.has(1) ? [] : [photos[0]];
+  const chosen = front.map((n) => photos[n - 1]).filter(Boolean);
+  const rest = photos.filter((_, i) => i > 0 && !placed.has(i + 1));
+  return [...first, ...chosen, ...rest];
+}
+
 // Pastor Eric uploaded these in December 2026, in the order he chose them (the first is the album's cover).
 const CHRISTMAS_FILES = [
   "christmas-advent-2026-fun.jpg",
