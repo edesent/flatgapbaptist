@@ -147,7 +147,7 @@ export const albums: Album[] = [
           coverFirst(
             CHRISTMAS_FILES.map((f) => ({
               file: `christmas-season-2026/${f}`,
-              alt: "Christmas season at Flat Gap Baptist Church, 2026",
+              alt: "Christmas Advent Service 2026",
             })),
             20,
           ),
