@@ -244,8 +244,8 @@ export async function matchStandardText(books: Book[]): Promise<void> {
           const ref = `${b.slug}|${c.number}|${v.number}`;
           const allowShout = ALL_CAPS_VERSES.has(ref);
           const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(ref) || allowShout;
-          const next = adopt(v.text, t, allowNames, allowShout);
-          if (next !== v.text) edits.push({ v, text: next });
+          const next = adopt(base, t, allowNames, allowShout);
+          if (next !== base) edits.push({ v, text: next });
         }
       }
     });
