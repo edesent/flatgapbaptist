@@ -93,7 +93,7 @@ export const albums: Album[] = [
     slug: "congregation-and-fellowship-2026",
     title: "Congregation and Fellowship 2026",
     description: "Our church family together: fish fry fellowship, Sunday mornings and special days.",
-    photos: [
+    photos: coverFirst([
       ...range(20, 20, "Flat Gap Baptist Church members together"),
       ...range(21, 25, "Fish fry fellowship at Flat Gap Baptist Church"),
       ...range(26, 27, "Fellowship time at Flat Gap Baptist Church"),
