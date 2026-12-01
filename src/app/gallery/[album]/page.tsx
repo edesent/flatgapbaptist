@@ -42,6 +42,14 @@ export default async function AlbumPage({ params }: { params: Promise<{ album: s
       </section>
       <section className="wrap pb-16 md:pb-24">
         <PhotoGallery photos={a.photos} />
+        <div className="mt-10 text-center">
+          <Link
+            href="/gallery"
+            className="inline-block rounded-sm border border-rule px-6 py-3 font-sans text-[1.05rem] font-bold text-ink-soft hover:text-ink"
+          >
+            ← Back to all albums
+          </Link>
+        </div>
       </section>
       <SiteFooter />
     </>
