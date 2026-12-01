@@ -113,10 +113,13 @@ export const albums: Album[] = [
     slug: "christmas-season-2026",
     title: "Christmas Season 2026",
     description: "The Christmas season at Flat Gap Baptist Church, 2026.",
-    photos: CHRISTMAS_FILES.map((f) => ({
-      file: `christmas-season-2026/${f}`,
-      alt: "Christmas season at Flat Gap Baptist Church, 2026",
-    })),
+    photos: coverFirst(
+      CHRISTMAS_FILES.map((f) => ({
+        file: `christmas-season-2026/${f}`,
+        alt: "Christmas season at Flat Gap Baptist Church, 2026",
+      })),
+      20,
+    ),
   },
 ];
 
