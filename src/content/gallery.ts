@@ -107,7 +107,7 @@ export const albums: Album[] = [
       ...range(41, 46, "Flat Gap Baptist Church congregation and fellowship"),
       ...range(47, 48, "Brother Harold"),
       ...range(49, 49, "Lisa and Eric's family"),
-    ],
+    ], 5),
   },
   {
     slug: "christmas-season-2026",
