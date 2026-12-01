@@ -239,7 +239,8 @@ export async function matchStandardText(books: Book[]): Promise<void> {
               t = t.slice(title.length).trim();
             }
           }
-          if (v.text === t) continue;
+          const base = v.text.replace(/\s+/g, " ").trim();
+          if (base === t) continue;
           const ref = `${b.slug}|${c.number}|${v.number}`;
           const allowShout = ALL_CAPS_VERSES.has(ref);
           const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(ref) || allowShout;
