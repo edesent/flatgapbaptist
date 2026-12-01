@@ -89,14 +89,6 @@ export const naturePhotos: NaturePhoto[] = [
     ...BYSA3,
   },
   {
-    src: "https://live.staticflickr.com/5836/22997586376_3d18a385c4_b.jpg",
-    alt: "White sea foam swirling over dark rocks on the Oregon coast",
-    title: "Whip cream until soft peaks form",
-    credit: "Sheila Sund",
-    creditUrl: "https://www.flickr.com/photos/sheila_sund/22997586376",
-    ...BY2,
-  },
-  {
     src: "https://live.staticflickr.com/3821/13567832225_ea1d8a3deb_b.jpg",
     alt: "Waves rolling onto Dalbeg Beach on the Isle of Lewis",
     title: "Dalbeg Beach",
