@@ -1,14 +1,18 @@
 /**
- * The photo gallery. Pastor Eric emailed ~20 photos of the church and
- * congregation on November 3, 2026 (two emails, "re: blog / photo gallery
- * edit" and "re: photo gallery") and said he might want to cull some once he
- * saw them together — so treat this list as a first working draft, not
- * final. Captions below are generic by design; Pastor Eric can tighten them
- * up (who, what, when) once he picks the keepers.
+ * The photo gallery, grouped into albums.
  *
- * Files live in public/gallery/gallery-01.jpg … gallery-49.jpg.
+ * Pastor Eric emailed ~20 photos of the church and congregation on November 3, 2026 (two emails,
+ * "re: blog / photo gallery edit" and "re: photo gallery") and said he might want to cull some once he
+ * saw them together. Captions are generic by design; he can tighten them up (who, what, when) later.
+ *
+ * Files live in public/gallery/gallery-01.jpg … gallery-49.jpg. A newer album keeps its photos in its own
+ * folder, public/gallery/<album-name>/, and its photo names here start with that folder
+ * (for example "christmas-season-2026/tree.jpg").
+ *
+ * An album with no photos is not shown on the gallery page.
  */
 export type GalleryPhoto = { file: string; alt: string };
+export type Album = { slug: string; title: string; description: string; photos: GalleryPhoto[] };
 
 function range(start: number, end: number, alt: string): GalleryPhoto[] {
   const out: GalleryPhoto[] = [];
@@ -18,19 +22,96 @@ function range(start: number, end: number, alt: string): GalleryPhoto[] {
   return out;
 }
 
-export const galleryPhotos: GalleryPhoto[] = [
-  ...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026"),
-  ...range(20, 20, "Flat Gap Baptist Church members together"),
-  ...range(21, 25, "Fish fry fellowship at Flat Gap Baptist Church"),
-  ...range(26, 27, "Fellowship time at Flat Gap Baptist Church"),
-  ...range(28, 28, "Brother Eric's family"),
-  ...range(29, 30, "We love babies!"),
-  ...range(31, 31, "Praying for our pastor"),
-  ...range(32, 32, "Welcoming the new pastor"),
-  ...range(33, 35, "Flat Gap Baptist Church congregation and fellowship"),
-  ...range(36, 36, "We are here to serve!"),
-  ...range(37, 39, "Flat Gap Baptist Church congregation and fellowship"),
-  ...range(41, 46, "Flat Gap Baptist Church congregation and fellowship"),
-  ...range(47, 48, "Brother Harold"),
-  ...range(49, 49, "Lisa and Eric's family"),
+// Pastor Eric uploaded these in December 2026, in the order he chose them (the first is the album's cover).
+const CHRISTMAS_FILES = [
+  "christmas-advent-2026-fun.jpg",
+  "christmas-advent-2026-wise.jpg",
+  "christmas-advent-2026-group-2.jpg",
+  "christmas-advent-2026-go.jpg",
+  "christmas-advent-2026-group.jpg",
+  "christmas-advent-2026-sue1.jpg",
+  "christmas-advent-2026-bannie.jpg",
+  "christmas-advetrn-2020-mellissa.jpg",
+  "christmas-advetrn-2026-shep.jpg",
+  "christmas-advent-2026-jackson.jpg",
+  "christmas-advent-2026-timothy2.jpg",
+  "christmas-advent-2026-choir.jpg",
+  "christmas-advent-2026-helen-sitting.jpg",
+  "christmas-advent-timothy.jpg",
+  "christmas-advent-2026-becky.jpg",
+  "christmas-advent-helen1.jpg",
+  "christmas-advent-2026-jackson2.jpg",
+  "christmas-advent-2026-jenny2.jpg",
+  "christmas-advent-2026-mellissa.jpg",
+  "christmas-advent-2026-helen-tree.jpg",
+  "christmas-advent-2026-jenny-tree.jpg",
+  "christmas-advent-2026-mellissa-2.jpg",
+  "christmas-advent-2026-maddie.jpg",
+  "christmas-advent-2026-tree-de.jpg",
+  "christmas-advent-2026-tree-dec.jpg",
+  "christmas-advent-2026-gary.jpg",
+  "christmas-advent-2026-tyler.jpg",
+  "christmas-advent-2026-nikki.jpg",
+  "christmas-advent-2026-ambs.jpg",
+  "christmas-advent-2026-roger.jpg",
+  "christmas-advent-2926-matt.jpg",
+  "christmas-advent-2026-sue.jpg",
+  "christmas-advent-2026-tree-close.jpg",
+  "christmas-advent-2026-prayer.jpg",
+  "christmas-advent-2026-eric.jpg",
+  "christmas-advent-2026-scene.jpg",
+  "christmas-advent-2026-singers.jpg",
+  "christmas-advent-2026-tony.jpg",
+  "christmas-advent-2026-jackson-2.jpg",
+  "christmas-advent-2026-jenny.jpg",
+  "christmas-advent-2026-wide.jpg",
+  "christmas-advent-2026-shepherds.jpg",
+  "christmas-advent-2026-tree.jpg",
+  "christmas-advent-2026jesus.jpg",
+  "christmas-advent-2026-helen.jpg",
+  "christmas-advent-2026-mang.jpg",
+  "christmas-advent-2026-manger.jpg",
+  "christmas-advent-2026-phyliss.jpg",
+  "christmas-advent-2026.jpg",
 ];
+
+export const albums: Album[] = [
+  {
+    slug: "trunk-or-treat-2026",
+    title: "Trunk Or Treat 2026",
+    description: "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026.",
+    photos: [...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026")],
+  },
+  {
+    slug: "congregation-and-fellowship-2026",
+    title: "Congregation and Fellowship 2026",
+    description: "Our church family together: fish fry fellowship, Sunday mornings and special days.",
+    photos: [
+      ...range(20, 20, "Flat Gap Baptist Church members together"),
+      ...range(21, 25, "Fish fry fellowship at Flat Gap Baptist Church"),
+      ...range(26, 27, "Fellowship time at Flat Gap Baptist Church"),
+      ...range(28, 28, "Brother Eric's family"),
+      ...range(29, 30, "We love babies!"),
+      ...range(31, 31, "Praying for our pastor"),
+      ...range(32, 32, "Welcoming the new pastor"),
+      ...range(33, 35, "Flat Gap Baptist Church congregation and fellowship"),
+      ...range(36, 36, "We are here to serve!"),
+      ...range(37, 39, "Flat Gap Baptist Church congregation and fellowship"),
+      ...range(41, 46, "Flat Gap Baptist Church congregation and fellowship"),
+      ...range(47, 48, "Brother Harold"),
+      ...range(49, 49, "Lisa and Eric's family"),
+    ],
+  },
+  {
+    slug: "christmas-season-2026",
+    title: "Christmas Season 2026",
+    description: "The Christmas season at Flat Gap Baptist Church, 2026.",
+    photos: CHRISTMAS_FILES.map((f) => ({
+      file: `christmas-season-2026/${f}`,
+      alt: "Christmas season at Flat Gap Baptist Church, 2026",
+    })),
+  },
+];
+
+/** Only albums that have photos are shown. */
+export const shownAlbums: Album[] = albums.filter((a) => a.photos.length > 0);
