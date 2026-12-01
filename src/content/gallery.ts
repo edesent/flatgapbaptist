@@ -141,20 +141,27 @@ export const albums: Album[] = [
     slug: "christmas-season-2026",
     title: "Christmas Season 2026",
     description: "The Christmas season at Flat Gap Baptist Church, 2026.",
-    photos: moveAfter(
-      arrange(
-        coverFirst(
-          CHRISTMAS_FILES.map((f) => ({
-            file: `christmas-season-2026/${f}`,
-            alt: "Christmas season at Flat Gap Baptist Church, 2026",
-          })),
-          20,
+    photos: arrange(
+      moveAfter(
+        arrange(
+          coverFirst(
+            CHRISTMAS_FILES.map((f) => ({
+              file: `christmas-season-2026/${f}`,
+              alt: "Christmas season at Flat Gap Baptist Church, 2026",
+            })),
+            20,
+          ),
+          [48, 12, 16, 47, 49, 46, 17, 45, 44, 43, 11, 10, 39, 41, 36, 38, 37],
+          [15, 40, 42],
         ),
-        [48, 12, 16, 47, 49, 46, 17, 45, 44, 43, 11, 10, 39, 41, 36, 38, 37],
-        [15, 40, 42],
+        29,
+        15,
       ),
-      29,
-      15,
+      [
+        1, 2, 49, 3, 28, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 29, 15, 30, 17, 18, 47, 51, 19, 31, 32, 34, 35, 36, 27,
+        38, 37, 39, 40, 42, 41, 50, 44, 46, 26, 45, 21, 22, 23, 24, 43, 20, 25,
+      ],
+      [33, 48],
     ),
   },
 ];
