@@ -116,8 +116,9 @@ const hasName = (words: string[]) => words.some((w) => /\b(?:LORD|GOD|JEHOVAH)\b
  * Decides, for one stretch where the two verses differ, whether to take theirs.
  * Taken: spelling, hyphens, spacing, wrong or missing words, capital letters (except all-capital inscriptions,
  * and except LORD/GOD where we don't print the covenant name in capitals), apostrophe placement
- * (their's to theirs, Zebedees to Zebedee's), and parentheses.
- * Left alone: commas, colons, semicolons and periods.
+ * (their's to theirs, Zebedees to Zebedee's), parentheses, and a period, colon, semicolon, question mark or
+ * exclamation point that is missing altogether from our text.
+ * Left alone: other comma, colon, semicolon and period differences (those vary between printings).
  */
 function settle(po: string[], pt: string[], out: string[], allowNames = true, allowShout = false): number {
   if (!po.length && !pt.length) return 0;
@@ -126,7 +127,14 @@ function settle(po: string[], pt: string[], out: string[], allowNames = true, al
   const kind = classify(o, t);
   let take = kind === "joins" || kind === "words";
   if (kind === "caps") take = (allowShout || !hasShout(pt)) && (allowNames || !hasName(pt));
-  if (kind === "punct") take = o.replace(/'/g, "") === t.replace(/'/g, "") || o.replace(/[()]/g, "") === t.replace(/[()]/g, "");
+  if (kind === "punct") {
+    const noMarks = !/[^A-Za-z0-9\u00C0-\u024F\s'-]/.test(o); // our words have no punctuation at all (apostrophes and hyphens aside)
+    const addsSentenceMark = /[.;:!?]/.test(t); // while theirs ends a sentence or clause there
+    take =
+      o.replace(/'/g, "") === t.replace(/'/g, "") ||
+      o.replace(/[()]/g, "") === t.replace(/[()]/g, "") ||
+      (noMarks && addsSentenceMark);
+  }
   if (take) {
     out.push(...pt);
     return Math.max(po.length, pt.length);
@@ -239,13 +247,12 @@ export async function matchStandardText(books: Book[]): Promise<void> {
               t = t.slice(title.length).trim();
             }
           }
-          const base = v.text.replace(/\s+/g, " ").trim();
-          if (base === t) continue;
+          if (v.text === t) continue;
           const ref = `${b.slug}|${c.number}|${v.number}`;
           const allowShout = ALL_CAPS_VERSES.has(ref);
           const allowNames = b.testament === "OT" || NT_LORD_VERSES.has(ref) || allowShout;
-          const next = adopt(base, t, allowNames, allowShout);
-          if (next !== base) edits.push({ v, text: next });
+          const next = adopt(v.text, t, allowNames, allowShout);
+          if (next !== v.text) edits.push({ v, text: next });
         }
       }
     });
