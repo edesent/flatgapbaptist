@@ -38,8 +38,11 @@ const ALL_CAPS_VERSES = new Set([
   "revelation|19|16",
 ]);
 
-/** If step 1 would change more verses than this, something is wrong with the model: skip step 1. */
-const MAX_SPELLING_EDITS = 2500;
+/**
+ * If step 1 would change more verses than this, something is wrong with the model: skip step 1.
+ * (Expected: roughly 5,500, about 4,000 of them just Lord to LORD, plus about 1,300 spelling, word and capital-letter fixes.)
+ */
+const MAX_SPELLING_EDITS = 9000;
 
 function readZipText(buf: Buffer): string {
   let end = -1;
