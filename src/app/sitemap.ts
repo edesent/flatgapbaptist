@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/blog";
+import { shownAlbums } from "@/content/gallery";
 import { siteUrl } from "@/lib/site";
 
 // The home page (its nav links are anchors on it), the history page, the blog and each article.
