@@ -200,4 +200,28 @@ export const naturePhotos: NaturePhoto[] = [
     creditUrl: "https://www.nasa.gov/image-article/colorful-collage-of-tarantula-nebula/",
     ...GOV,
   },
+  {
+    src: "https://npgallery.nps.gov/GetAsset/f2f14d38-726f-4e67-9a0d-225e5ae593c9/proxymdres.jpg",
+    alt: "The glow of the Milky Way behind the dark outline of a mountain range at Big Bend National Park, Texas",
+    title: "Milky Way Over Panther Junction",
+    credit: "NPS / L. Bartsch, Big Bend National Park",
+    creditUrl: "https://npgallery.nps.gov/AssetDetail/f2f14d38-726f-4e67-9a0d-225e5ae593c9",
+    ...PUBLIC,
+  },
+  {
+    src: "https://npgallery.nps.gov/GetAsset/8ED40AA1-1DD8-B71B-0BC2203711F4000B/proxyhires.jpg",
+    alt: "The Milky Way stretching across the night sky above dark hills and cliffs at Harpers Corner trailhead, Dinosaur National Monument, Utah",
+    title: "Night Sky over Harpers Corner trailhead",
+    credit: "Jake Holgerson, National Park Service, Dinosaur National Monument",
+    creditUrl: "https://npgallery.nps.gov/AssetDetail/8ed40aa1-1dd8-b71b-0bc2-203711f4000b",
+    ...PUBLIC,
+  },
+  {
+    src: "https://npgallery.nps.gov/GetAsset/a2b4437b-e34c-4c8e-badc-4451975bfd2b/proxymdres.jpg",
+    alt: "The Milky Way spreading across the night sky with stars all around it, seen from Buck Canyon Overlook in Canyonlands National Park, Utah",
+    title: "Milky Way at Buck Canyon",
+    credit: "NPS / Rhodes Smartt, Canyonlands National Park",
+    creditUrl: "https://npgallery.nps.gov/AssetDetail/a2b4437b-e34c-4c8e-badc-4451975bfd2b",
+    ...PUBLIC,
+  },
 ];
