@@ -17,10 +17,10 @@ export default function ComeSunday() {
       </p>
       <ul className="mt-5 font-sans">
         {sundays.map((s) => (
-          <li key={s.id} className="flex items-baseline gap-3 py-1 text-[1.1rem] font-semibold">
+          <li key={s.id} className="flex items-baseline gap-3 py-1 text-[1rem] font-semibold sm:text-[1.1rem]">
             <span>{s.name}</span>
             <span className="leader" aria-hidden="true" />
-            <span className="time">{clock(s.time24)}</span>
+            <span className="time whitespace-nowrap">{fmtTime(s.time24)}</span>
           </li>
         ))}
       </ul>
