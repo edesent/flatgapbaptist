@@ -176,4 +176,28 @@ export const naturePhotos: NaturePhoto[] = [
     creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/75330",
     ...PUBLIC,
   },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/2049/71134_IMG_0272.jpg",
+    alt: "Cows grazing in a mountain pasture, with trees stretching down from the mountains",
+    title: "Mountain Pastures",
+    credit: "Tony Varilone, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/71134",
+    ...PUBLIC,
+  },
+  {
+    src: "https://www.ars.usda.gov/ARSUserFiles/oc/images/photos/featuredphoto/dec20/D4284-8L.jpg",
+    alt: "Cattle grazing at sunrise at the U.S. Meat Animal Research Center in Nebraska",
+    title: "Cattle at sunrise",
+    credit: "Steve Ausmus, USDA Agricultural Research Service",
+    creditUrl: "https://www.ars.usda.gov/oc/images/photos/featuredphoto/dec20/marc/",
+    ...PUBLIC,
+  },
+  {
+    src: "https://www.nasa.gov/wp-content/uploads/2026/08/30dor-crop.jpg",
+    alt: "The Tarantula Nebula, a glowing honeycomb of gas, dust and thousands of young stars in a neighboring galaxy, seen by three space telescopes",
+    title: "Colorful Collage of Tarantula Nebula",
+    credit: "NASA, Chandra X-ray Observatory, James Webb Space Telescope and Hubble Space Telescope",
+    creditUrl: "https://www.nasa.gov/image-article/colorful-collage-of-tarantula-nebula/",
+    ...GOV,
+  },
 ];
