@@ -49,6 +49,7 @@ export default function GalleryPage() {
             </Link>
           ))}
         </div>
+        <ComeSunday />
       </section>
       <SiteFooter />
     </>
