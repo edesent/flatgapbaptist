@@ -19,7 +19,7 @@ export default function ComeSunday() {
       <p className="kicker">Come Sunday</p>
       <h2 className="mt-2 font-display text-[1.9rem] leading-[1.1] md:text-[2.4rem]">You are welcome here.</h2>
       <p className="mt-3 text-ink-soft">
-        Come as you are and worship with us at {church.name}, {church.streetNumber} {church.street}, {church.city}.
+        Come be with us at Flat Gap Baptist Church every chance you get. We&rsquo;ll treat you like family!
       </p>
       <ul className="mt-5 font-sans">
         {sundays.map((s) => (
