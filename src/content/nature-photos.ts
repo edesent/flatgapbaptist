@@ -272,4 +272,12 @@ export const naturePhotos: NaturePhoto[] = [
     creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/66544",
     ...PUBLIC,
   },
+  {
+    src: "https://www.nps.gov/common/uploads/cropped_image/primary/BB23ABED-A875-FAC6-0EEAF02A6875BE25.jpg?width=1600&quality=90&mode=crop",
+    alt: "The white frame Primitive Baptist Church, built in 1887, in Cades Cove, Great Smoky Mountains National Park",
+    title: "Primitive Baptist Church, Cades Cove",
+    credit: "NPS Photo, Great Smoky Mountains National Park",
+    creditUrl: "https://www.nps.gov/places/primitive-baptist-church.htm",
+    ...GOV,
+  },
 ];
