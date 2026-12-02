@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { church, services } from "@/lib/site";
+import { services } from "@/lib/site";
 
 /** "09:30" becomes "9:30 AM". */
 function clock(t: string) {
