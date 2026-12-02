@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import ComeSunday from "@/components/ComeSunday";
 import { excerpt, longDate, postBySlug, posts } from "@/lib/blog";
 import { loadBible } from "@/lib/bible";
 import { linkBibleReferences } from "@/lib/bible-links";
