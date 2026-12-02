@@ -30,9 +30,9 @@ export default function ComeSunday() {
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={church.mapsUrl} className="btn" target="_blank" rel="noopener">
+        <Link href="/#find" className="btn">
           Get directions
-        </a>
+        </Link>
       </div>
       <p className="mt-5 font-sans text-[0.95rem]">
         <Link href="/#times" className="font-bold text-brick hover:underline">
