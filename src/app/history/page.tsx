@@ -53,6 +53,7 @@ export default function HistoryPage() {
               {withPastorLink(p)}
             </p>
           ))}
+          <ComeSunday />
         </div>
       </article>
       <SiteFooter />
