@@ -1,15 +1,10 @@
 import Link from "next/link";
+import { fmtTime } from "@/lib/schedule";
 import { services } from "@/lib/site";
-
-/** "09:30" becomes "9:30 AM". */
-function clock(t: string) {
-  const [h, m] = t.split(":").map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
 
 /**
  * An invitation for the end of an article: Sunday service times (read from src/lib/site.ts so
- * they stay current), directions, and the church phone.
+ * they stay current), and directions.
  */
 export default function ComeSunday() {
   const sundays = services.filter((s) => s.dow === 0);
