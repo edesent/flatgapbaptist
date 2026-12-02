@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import PhotoGallery from "@/components/PhotoGallery";
+import ComeSunday from "@/components/ComeSunday";
 import { shownAlbums } from "@/content/gallery";
 import { church } from "@/lib/site";
 
