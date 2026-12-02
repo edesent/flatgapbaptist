@@ -115,7 +115,16 @@ export const albums: Album[] = [
     slug: "trunk-or-treat-2026",
     title: "Trunk Or Treat 2026",
     description: "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026.",
-    photos: moveAfter(coverFirst([...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026")], 11), 7, 15),
+    photos: [
+      // New cover photo (uploaded December 2026).
+      { file: "trunk-or-treat-2026/trunk-bibles.jpg", alt: "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026" },
+      // The photo that was third from the left is left out; the files stay in public/gallery.
+      ...arrange(
+        moveAfter(coverFirst([...range(1, 19, "Trunk or Treat at Flat Gap Baptist Church, October 31, 2026")], 11), 7, 15),
+        [],
+        [3],
+      ),
+    ],
   },
   {
     slug: "congregation-and-fellowship-2026",
