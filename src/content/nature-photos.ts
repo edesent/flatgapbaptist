@@ -256,4 +256,20 @@ export const naturePhotos: NaturePhoto[] = [
     creditUrl: "https://www.nps.gov/npgallery/AssetDetail/2a9167cb-7de5-481e-8de3-b763bb9bd640",
     ...PUBLIC,
   },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/13793/64315_FarmBarnAndHorsesNearyByway-02_m.jpg",
+    alt: "Horses grazing in a fenced green pasture next to a red barn and a white house on a farm in Ohio's Amish country",
+    title: "Grazing on a Farm near the Amish Country Byway",
+    credit: "S. Clyde, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/64315",
+    ...PUBLIC,
+  },
+  {
+    src: "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/2240/66544_4316_Farm_m.jpg",
+    alt: "Farms and fields waiting to be plowed for spring planting along the Historic Bluff Country Scenic Byway in Minnesota",
+    title: "Farm and Fields",
+    credit: "A. E. Crane, America's Byways (Federal Highway Administration)",
+    creditUrl: "https://fhwaapps.fhwa.dot.gov/bywaysp/photos/66544",
+    ...PUBLIC,
+  },
 ];
