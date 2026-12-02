@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import ComeSunday from "@/components/ComeSunday";
 import { excerpt, longDate, posts } from "@/lib/blog";
 import { church } from "@/lib/site";
 
