@@ -51,6 +51,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ album: s
             ← Back to all albums
           </Link>
         </div>
+        <ComeSunday />
       </section>
       <SiteFooter />
     </>
