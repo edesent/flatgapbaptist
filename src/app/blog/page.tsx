@@ -51,6 +51,7 @@ export default function BlogPage() {
         ) : (
           <p className="mt-10 text-ink-soft">Coming soon.</p>
         )}
+        <ComeSunday />
       </section>
       <SiteFooter />
     </>
