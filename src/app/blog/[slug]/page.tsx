@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import ComeSunday from "@/components/ComeSunday";
 import { excerpt, longDate, postBySlug, posts } from "@/lib/blog";
 import { loadBible } from "@/lib/bible";
 import { linkBibleReferences } from "@/lib/bible-links";
@@ -52,6 +53,8 @@ export default async function PostPage({ params }: Props) {
         )}
         {/* Cleaned to the editor's formatting in src/lib/rich-text.ts. */}
         <div className="rich mt-8" dangerouslySetInnerHTML={{ __html: linkBibleReferences(bodyHtml(post.body), books) }} />
+
+        <ComeSunday />
 
         <nav aria-label="Other articles" className="mt-14 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2">
           {older ? (
