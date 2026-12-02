@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import PrayerModal from "@/components/PrayerModal";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import ComeSunday from "@/components/ComeSunday";
 import { paragraphs } from "@/lib/blog";
 import pastorFile from "@/content/pastor.json";
 import { church, pastor } from "@/lib/site";
