@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Phone from "@/components/Phone";
 import { church, services } from "@/lib/site";
 
 /** "09:30" becomes "9:30 AM". */
