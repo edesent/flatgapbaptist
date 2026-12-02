@@ -34,7 +34,6 @@ export default function ComeSunday() {
         <a href={church.mapsUrl} className="btn" target="_blank" rel="noopener">
           Get directions
         </a>
-        <Phone className="btn btn-ghost time" />
       </div>
       <p className="mt-5 font-sans text-[0.95rem]">
         <Link href="/#times" className="font-bold text-brick hover:underline">
