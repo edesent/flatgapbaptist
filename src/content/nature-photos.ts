@@ -12,7 +12,7 @@
  * To add a photo: open its page, confirm the licence there, then add a block with
  * the direct image address, a short description, its title, the photographer, the
  * photo's page, and the licence name and its link.
- * (24 photos, so the cycle repeats about every 24 days.)
+ * (28 photos, so the cycle repeats about every 28 days.)
  */
 
 export type NaturePhoto = {
