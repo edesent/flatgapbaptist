@@ -97,6 +97,82 @@ export const services: Service[] = [
 ];
 
 /**
+ * Driving directions to the church, one entry per town, most important first. The first is open
+ * on the home page; the rest open when tapped. Routes and times are from Pastor Eric.
+ */
+export type Route = { from: string; time: string; steps: string[] };
+
+export const routes: Route[] = [
+  {
+    from: "Paintsville",
+    time: "about 20 minutes",
+    steps: [
+      "Take KY 40 west out of town.",
+      "Bear right onto KY 172 toward West Liberty and go about 7 miles.",
+      "Turn right on KY 689 and go about a mile into Flat Gap.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "West Liberty",
+    time: "about 40 minutes",
+    steps: [
+      "Take US 460.",
+      "Turn left onto KY 172 East.",
+      "Turn left onto KY 689 and go about a mile into Flat Gap.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Louisa",
+    time: "about 45 minutes",
+    steps: [
+      "Take US 23 South.",
+      "Turn right onto KY 201 and go about 6 miles.",
+      "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Martha",
+    time: "about 15 minutes",
+    steps: [
+      "From Ralph's Market, take KY 469 for about 2.6 miles.",
+      "Turn left onto KY 1092 and go about 6 miles.",
+      "Turn left onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Blaine",
+    time: "about 20 minutes",
+    steps: [
+      "Take KY 201 south for about 10 miles.",
+      "Turn right onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Salyersville",
+    time: "about 30 minutes",
+    steps: [
+      "Take KY 40 East for about 14 miles.",
+      "Turn left onto KY 172 toward West Liberty and go about 7 miles.",
+      "Turn right onto KY 689 and go about a mile into Flat Gap.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Prestonsburg",
+    time: "about 30 minutes",
+    steps: [
+      "Take US 23 North to Paintsville.",
+      "In Paintsville, take KY 40 west out of town.",
+      "Bear right onto KY 172 toward West Liberty and go about 7 miles.",
+      "Turn right onto KY 689 and go about a mile into Flat Gap.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+];
+
+/**
  * Special events. They live in src/content/events.json, which Pastor Eric
  * adds to, changes and clears from the editor at /edit. Each has a start date
  * and an `endsOn` date; it drops off the site by itself the day after it ends
