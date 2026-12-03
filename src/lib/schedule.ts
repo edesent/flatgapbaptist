@@ -71,8 +71,33 @@ export function servicesOn(iso: string): Entry[] {
   const dow = weekday(iso);
   const nth = nthOfMonth(iso);
   return services
-    .filter((s) => s.dow === dow && (!s.nth || s.nth.includes(nth)))
+    .filter((s) => s.dow === dow && (!s.nth || s.nth.includes(nth)) && (!s.seasonal || inSeason(iso)))
     .map((s) => ({ date: iso, time24: s.time24, title: s.name, kind: s.id, note: s.note }));
+}
+
+/** The nth Sunday (1 = first) of a month, as YYYY-MM-DD. */
+function nthSunday(year: number, month: number, n: number) {
+  const first = `${year}-${String(month).padStart(2, "0")}-01`;
+  return addDays(first, ((7 - weekday(first)) % 7) + (n - 1) * 7);
+}
+
+/** U.S. daylight saving time: from the second Sunday of March up to the first Sunday of November. */
+export function daylightSavingRange(year: number) {
+  return { start: nthSunday(year, 3, 2), end: nthSunday(year, 11, 1) };
+}
+
+/** Is this day between the spring and the fall clock changes? Seasonal services meet only then. */
+export function inSeason(iso: string) {
+  const { start, end } = daylightSavingRange(Number(iso.slice(0, 4)));
+  return iso >= start && iso < end;
+}
+
+/** When a seasonal service next starts: its first meeting after the spring clock change. */
+export function nextSeasonStart(iso: string, dow: number) {
+  const year = Number(iso.slice(0, 4));
+  const thisYear = daylightSavingRange(year).start;
+  const start = iso < thisYear ? thisYear : daylightSavingRange(year + 1).start;
+  return addDays(start, (dow - weekday(start) + 7) % 7);
 }
 
 export function eventsOn(iso: string): SpecialEvent[] {
