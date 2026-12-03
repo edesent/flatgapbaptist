@@ -154,7 +154,7 @@ export const routes: Route[] = [
     from: "Louisa",
     time: "about 45 minutes",
     steps: [
-      "Take US 23 South.",
+      "Take US 23 South for about 23 miles.",
       "Turn right onto KY 201 and go about 6 miles.",
       "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
     ],
