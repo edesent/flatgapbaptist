@@ -9,7 +9,7 @@ import { services } from "@/lib/site";
 export default function ComeSunday() {
   const sundays = services.filter((s) => s.dow === 0);
   return (
-    <aside aria-label="Come visit us" className="mt-14 rounded-sm border border-rule bg-paper-deep px-6 py-8 md:px-10 md:py-10">
+    <aside aria-label="Come visit us" className="mt-14 max-w-[46rem] rounded-sm border border-rule bg-paper-deep px-6 py-8 md:px-10 md:py-10">
       <p className="kicker">Come Sunday</p>
       <h2 className="mt-2 font-display text-[1.9rem] leading-[1.1] md:text-[2.4rem]">You are welcome here.</h2>
       <p className="mt-3 text-ink-soft">
