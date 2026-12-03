@@ -127,7 +127,9 @@ export default async function Home() {
                 </div>
                 <p className="time mt-0.5 text-[0.95rem] text-paper/75">
                   {s.rule}
-                  {s.note && ` · ${s.note}`}
+                  {s.seasonal && !inSeason(today)
+                    ? ` · No meeting this winter. We start again ${fmtDay(nextSeasonStart(today, s.dow))}.`
+                    : s.note && ` · ${s.note}`}
                 </p>
               </li>
             ))}
