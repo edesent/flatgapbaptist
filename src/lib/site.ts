@@ -147,7 +147,7 @@ export const routes: Route[] = [
       "Take US 23 North to Paintsville.",
       "In Paintsville, take KY 40 west out of town.",
       "Bear right onto KY 172 toward West Liberty and go about 7 miles.",
-      "Turn right onto KY 689 and go about a mile into Flat Gap.",
+      "Turn right onto KY 689 at Wade's One Stop and go about a mile into Flat Gap.",
       "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
     ],
   },
