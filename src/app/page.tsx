@@ -313,13 +313,25 @@ export default async function Home() {
               <br />
               {church.city}, {church.stateCode} {church.zip}
             </address>
-            <h3 className="mt-8 font-sans text-[1rem] font-bold tracking-wide">From Paintsville (about 20 minutes)</h3>
-            <ol className="mt-3 list-decimal space-y-2 pl-6 marker:font-sans marker:font-bold marker:text-brick">
-              <li>Take KY 40 west out of town.</li>
-              <li>Bear right onto KY 172 toward West Liberty and go about 7 miles.</li>
-              <li>Turn right on KY 689 and go about a mile into Flat Gap.</li>
-              <li>At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.</li>
-            </ol>
+            <h3 className="mt-8 font-sans text-[1rem] font-bold tracking-wide">Directions from your town</h3>
+            <div className="mt-3 divide-y divide-rule border-y border-rule">
+              {routes.map((r, i) => (
+                <details key={r.from} open={i === 0} className="py-3">
+                  <summary className="flex cursor-pointer list-none items-baseline gap-3 font-sans text-[1.05rem] font-bold [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="text-brick">
+                      ▾
+                    </span>
+                    <span>From {r.from}</span>
+                    <span className="ml-auto text-right font-normal text-ink-soft">{r.time}</span>
+                  </summary>
+                  <ol className="mt-3 list-decimal space-y-2 pl-8 marker:font-sans marker:font-bold marker:text-brick">
+                    {r.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                </details>
+              ))}
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={church.mapsUrl} className="btn" target="_blank" rel="noopener">
                 Open in Google Maps
