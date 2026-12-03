@@ -118,7 +118,7 @@ export const routes: Route[] = [
     time: "about 15 minutes",
     steps: [
       "From Ralph's Market, take KY 469 for about 2.6 miles.",
-      "Turn left onto KY 1092 and go about 6 miles.",
+      "Turn left onto KY 1092 and go about 6 miles, just past Flat Gap Elementary.",
       "Turn left onto Flat Gap Drive. The church is on your left.",
     ],
   },
