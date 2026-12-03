@@ -156,7 +156,7 @@ export const routes: Route[] = [
     time: "about 40 minutes",
     steps: [
       "Take US 460 toward Paintsville.",
-      "Turn left onto KY 172 East.",
+      "Turn left onto KY 172 East for about 26 miles.",
       "Turn left onto KY 689 and go about a mile into Flat Gap.",
       "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
     ],
