@@ -147,7 +147,7 @@ export const routes: Route[] = [
       "Take US 460 toward Paintsville.",
       "Turn left onto KY 172 East for about 26 miles.",
       "Turn left onto KY 689 at Wade's One Stop and go about a mile into Flat Gap.",
-      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive, just past Wildcat Grocery. The church is on your left.",
     ],
   },
   {
