@@ -71,6 +71,11 @@ export type Service = {
   note: string;
   /** Still shown in the full service-times list, just left out of the homepage "Next:" banner. */
   excludeFromNext?: boolean;
+  /**
+   * Only meets between the spring and fall clock changes (daylight saving time).
+   * In winter the site says there is no meeting and when it starts again.
+   */
+  seasonal?: boolean;
 };
 
 // Confirmed by Pastor Eric's email, October 25, 2026.
