@@ -114,25 +114,6 @@ export const routes: Route[] = [
     ],
   },
   {
-    from: "West Liberty",
-    time: "about 40 minutes",
-    steps: [
-      "Take US 460.",
-      "Turn left onto KY 172 East.",
-      "Turn left onto KY 689 and go about a mile into Flat Gap.",
-      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
-    ],
-  },
-  {
-    from: "Louisa",
-    time: "about 45 minutes",
-    steps: [
-      "Take US 23 South.",
-      "Turn right onto KY 201 and go about 6 miles.",
-      "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
-    ],
-  },
-  {
     from: "Martha",
     time: "about 15 minutes",
     steps: [
@@ -168,6 +149,25 @@ export const routes: Route[] = [
       "Bear right onto KY 172 toward West Liberty and go about 7 miles.",
       "Turn right onto KY 689 and go about a mile into Flat Gap.",
       "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "West Liberty",
+    time: "about 40 minutes",
+    steps: [
+      "Take US 460.",
+      "Turn left onto KY 172 East.",
+      "Turn left onto KY 689 and go about a mile into Flat Gap.",
+      "At the end of the road, turn left onto KY 1092, then take the first right onto Flat Gap Drive. The church is on your left.",
+    ],
+  },
+  {
+    from: "Louisa",
+    time: "about 45 minutes",
+    steps: [
+      "Take US 23 South.",
+      "Turn right onto KY 201 and go about 6 miles.",
+      "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
     ],
   },
 ];
