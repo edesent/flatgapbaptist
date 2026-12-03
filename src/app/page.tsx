@@ -6,7 +6,7 @@ import Phone from "@/components/Phone";
 import PrayerModal from "@/components/PrayerModal";
 import Ridges from "@/components/Ridges";
 import { loadDailyVerses } from "@/lib/daily-verse";
-import { fmtDay, fmtTime, nextServices, nowInChurch, relativeDay, upcoming, type Entry } from "@/lib/schedule";
+import { fmtDay, fmtTime, inSeason, nextSeasonStart, nextServices, nowInChurch, relativeDay, upcoming, type Entry } from "@/lib/schedule";
 import { church, events as allEvents, notice, pastor, services } from "@/lib/site";
 
 // The Romans Road, King James text.
