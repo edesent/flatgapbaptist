@@ -156,7 +156,7 @@ export const routes: Route[] = [
     steps: [
       "Take US 23 South for about 23 miles.",
       "Turn right onto KY 201 and go about 6 miles.",
-      "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
+      "Turn left onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive, just past Wildcat Grocery. The church is on your left.",
     ],
   },
 ];
