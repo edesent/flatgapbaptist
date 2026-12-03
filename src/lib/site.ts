@@ -127,7 +127,7 @@ export const routes: Route[] = [
     time: "about 20 minutes",
     steps: [
       "Take KY 201 south for about 10 miles.",
-      "Turn right onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive. The church is on your left.",
+      "Turn right onto KY 1092. After 3.2 miles, turn right onto Flat Gap Drive, just past Wildcat Grocery. The church is on your left.",
     ],
   },
   {
