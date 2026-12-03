@@ -71,6 +71,11 @@ export type Service = {
   note: string;
   /** Still shown in the full service-times list, just left out of the homepage "Next:" banner. */
   excludeFromNext?: boolean;
+  /**
+   * Only meets between the spring and fall clock changes (daylight saving time).
+   * In winter the site says there is no meeting and when it starts again.
+   */
+  seasonal?: boolean;
 };
 
 // Confirmed by Pastor Eric's email, October 25, 2026.
@@ -83,9 +88,11 @@ export const services: Service[] = [
     dow: 3,
     time24: "19:00",
     rule: "Wednesdays",
-    note: "Bible study and prayer, March through October.",
+    note: "Bible study and prayer, March through early November.",
     /** Pastor Eric's email, Nov 1, 2026: leave it out of the automatic "next" rotation. */
     excludeFromNext: true,
+    /** Starts the Wednesday after the March clock change; last meeting is the Wednesday before the November one. */
+    seasonal: true,
   },
 ];
 

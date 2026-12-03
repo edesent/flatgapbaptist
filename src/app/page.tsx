@@ -6,7 +6,7 @@ import Phone from "@/components/Phone";
 import PrayerModal from "@/components/PrayerModal";
 import Ridges from "@/components/Ridges";
 import { loadDailyVerses } from "@/lib/daily-verse";
-import { fmtDay, fmtTime, nextServices, nowInChurch, relativeDay, upcoming, type Entry } from "@/lib/schedule";
+import { fmtDay, fmtTime, inSeason, nextSeasonStart, nextServices, nowInChurch, relativeDay, upcoming, type Entry } from "@/lib/schedule";
 import { church, events as allEvents, notice, pastor, services } from "@/lib/site";
 
 // The Romans Road, King James text.
@@ -127,7 +127,9 @@ export default async function Home() {
                 </div>
                 <p className="time mt-0.5 text-[0.95rem] text-paper/75">
                   {s.rule}
-                  {s.note && ` · ${s.note}`}
+                  {s.seasonal && !inSeason(today)
+                    ? ` · No meetings until spring. We start again ${fmtDay(nextSeasonStart(today, s.dow))}.`
+                    : s.note && ` · ${s.note}`}
                 </p>
               </li>
             ))}
