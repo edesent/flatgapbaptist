@@ -334,7 +334,7 @@ export default async function ChildrenPage() {
       ))}
 
       {/* ---------- hymns ---------- */}
-      <section id="hymns" className="border-b border-rule bg-paper-deep">
+      <section id="hymns" className="border-b border-rule">
         <div className="wrap py-14 md:py-20">
           <p className="kicker">Sing together</p>
           <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Hymns to sing together</h2>
