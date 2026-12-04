@@ -313,8 +313,7 @@ export default async function Home() {
               <br />
               {church.city}, {church.stateCode} {church.zip}
             </address>
-            <h3 className="mt-8 font-sans text-[1rem] font-bold tracking-wide">Directions from your town</h3>
-            <div className="mt-3 divide-y divide-rule border-y border-rule">
+            <div className="mt-8 divide-y divide-rule border-y border-rule">
               {routes.map((r, i) => (
                 <details key={r.from} open={i === 0} className="py-3">
                   <summary className="flex cursor-pointer list-none items-baseline gap-3 font-sans text-[1.05rem] font-bold [&::-webkit-details-marker]:hidden">
