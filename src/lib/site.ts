@@ -232,6 +232,7 @@ export const nav: NavItem[] = [
       { href: "/devotional", label: "Daily Devotional" },
       { href: "/bible", label: "King James Bible" },
       { href: "/verse", label: "A Verse to Meditate On" },
+      { href: "/children", label: "For Children" },
     ],
   },
 ];
