@@ -333,6 +333,32 @@ export default async function ChildrenPage() {
         </section>
       ))}
 
+      {/* ---------- hymns ---------- */}
+      <section id="hymns" className="border-b border-rule bg-paper-deep">
+        <div className="wrap py-14 md:py-20">
+          <p className="kicker">Sing together</p>
+          <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Hymns to sing together</h2>
+          <p className="mt-4 max-w-[40rem] text-ink-soft">
+            Old favorites that children love, with the words to sing along. Sing them at home, in the car, or at bedtime.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {hymns.map((h) => (
+              <div key={h.id} id={h.id} className="rounded-sm bg-paper p-6 shadow-[0_1px_0_var(--rule),0_10px_24px_-18px_rgba(29,27,23,0.45)]">
+                <h3 className="font-display text-[1.6rem] leading-tight">{h.title}</h3>
+                <p className="mt-1 font-sans text-[0.9rem] text-ink-soft">{h.credit}</p>
+                <div className="mt-4 space-y-4">
+                  {h.stanzas.map((s, i) => (
+                    <p key={i} className="whitespace-pre-line text-[1.1rem] leading-relaxed">
+                      {s}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="wrap py-14 md:py-20">
         <div className="max-w-[40rem]">
           <ComeSunday />
