@@ -243,6 +243,10 @@ export default async function ChildrenPage() {
               </a>
             </span>
           ))}
+          {" · "}
+          <a href="#hymns" className="link">
+            Hymns
+          </a>
         </p>
       </section>
 
