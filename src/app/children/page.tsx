@@ -128,6 +128,57 @@ const stories: Story[] = [
   },
 ];
 
+type Hymn = { id: string; title: string; credit: string; stanzas: string[] };
+
+/** Old hymns whose words are free for anyone to print (published long before 1931). Only words, no recordings. */
+const hymns: Hymn[] = [
+  {
+    id: "jesus-loves-me",
+    title: "Jesus Loves Me",
+    credit: "Words by Anna B. Warner, 1860",
+    stanzas: [
+      "Jesus loves me! this I know,\nFor the Bible tells me so;\nLittle ones to Him belong;\nThey are weak, but He is strong.",
+      "Yes, Jesus loves me!\nYes, Jesus loves me!\nYes, Jesus loves me!\nThe Bible tells me so.",
+    ],
+  },
+  {
+    id: "little-children",
+    title: "Jesus Loves the Little Children",
+    credit: "Words by C. Herbert Woolston, first printed 1913",
+    stanzas: [
+      "Jesus loves the little children,\nAll the children of the world;\nRed and yellow, black and white,\nAll are precious in His sight,\nJesus loves the little children of the world.",
+    ],
+  },
+  {
+    id: "sunbeam",
+    title: "Jesus Wants Me for a Sunbeam",
+    credit: "Words by Nellie Talbot, 1900",
+    stanzas: [
+      "Jesus wants me for a sunbeam,\nTo shine for Him each day;\nIn every way try to please Him,\nAt home, at school, at play.",
+      "A sunbeam, a sunbeam,\nJesus wants me for a sunbeam;\nA sunbeam, a sunbeam,\nI'll be a sunbeam for Him.",
+    ],
+  },
+  {
+    id: "joy",
+    title: "I Have the Joy, Joy, Joy, Joy",
+    credit: "Words and tune by George W. Cooke, 1925",
+    stanzas: [
+      "I have the joy, joy, joy, joy,\nDown in my heart,\nDown in my heart,\nDown in my heart!\nI have the joy, joy, joy, joy,\nDown in my heart,\nDown in my heart to stay.",
+      "I have the peace that passeth understanding\nDown in my heart,\nDown in my heart,\nDown in my heart!\nI have the peace that passeth understanding\nDown in my heart,\nDown in my heart to stay.",
+    ],
+  },
+  {
+    id: "manger",
+    title: "Away in a Manger",
+    credit: "First printed in the 1880s; the writer is not known",
+    stanzas: [
+      "Away in a manger, no crib for a bed,\nThe little Lord Jesus laid down His sweet head.\nThe stars in the bright sky looked down where He lay,\nThe little Lord Jesus asleep on the hay.",
+      "The cattle are lowing, the baby awakes,\nBut little Lord Jesus, no crying He makes.\nI love Thee, Lord Jesus! Look down from the sky,\nAnd stay by my cradle till morning is nigh.",
+      "Be near me, Lord Jesus; I ask Thee to stay\nClose by me forever, and love me, I pray.\nBless all the dear children in Thy tender care,\nAnd fit us for heaven, to live with Thee there.",
+    ],
+  },
+];
+
 function pick(books: Book[], ref: Ref): string {
   const chapter = books.find((b) => b.slug === ref.book)?.chapters.find((c) => c.number === ref.chapter);
   const to = ref.to ?? ref.from;
