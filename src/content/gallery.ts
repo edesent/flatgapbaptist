@@ -132,7 +132,7 @@ export const albums: Album[] = [
     description: "Our church family together: fish fry fellowship, Sunday mornings and special days.",
     photos: coverFirst([
       ...range(20, 20, "Flat Gap Baptist Church members together"),
-      ...range(21, 25, "Fish fry fellowship at Flat Gap Baptist Church"),
+      ...range(21, 25, "Fish Fry Fellowship 9/19/26"),
       ...range(26, 27, "Fellowship time at Flat Gap Baptist Church"),
       ...range(28, 28, "Brother Eric's family 8/23/26"),
       ...range(29, 30, "We love babies!"),
