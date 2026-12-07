@@ -143,7 +143,7 @@ export const albums: Album[] = [
       ...range(37, 39, "Flat Gap Baptist Church congregation and fellowship"),
       ...range(41, 46, "Flat Gap Baptist Church congregation and fellowship"),
       ...range(47, 48, "Brother Harold"),
-      ...range(49, 49, "Lisa and Eric's family"),
+      ...range(49, 49, "Lisa and Eric's family 8/30/26"),
       { file: "congregation-and-fellowship-2026/3-new-members-12-6-26.jpg", alt: "Welcome to 3 new members! 12/6/26" },
     ], 5),
   },
