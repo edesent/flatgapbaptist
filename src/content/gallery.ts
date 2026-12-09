@@ -138,7 +138,7 @@ export const albums: Album[] = [
     slug: "congregation-and-fellowship-2026",
     title: "Congregation and Fellowship 2026",
     description: "Our church family together: fish fry fellowship, Sunday mornings and special days.",
-    photos: coverFirst(coverFirst([
+    photos: swapPhotos(coverFirst(coverFirst([
       ...range(20, 20, "Happy to be part of God's family!"),
       ...range(21, 25, "Fish Fry Fellowship 9/19/26"),
       ...range(26, 27, "Fellowship at Flat Gap Baptist 10/25/26"),
@@ -153,7 +153,7 @@ export const albums: Album[] = [
       ...range(47, 48, "Brother Harold"),
       ...range(49, 49, "Lisa and Eric's family 8/30/26"),
       { file: "congregation-and-fellowship-2026/3-new-members-12-6-26.jpg", alt: "Welcome to 3 new members! 12/6/26" },
-    ], 5), 30),
+    ], 5), 30), 17, 23),
   },
   {
     slug: "christmas-season-2026",
