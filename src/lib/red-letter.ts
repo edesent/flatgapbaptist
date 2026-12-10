@@ -26,6 +26,9 @@ RED["matthew/4/19"] = { words: "Follow me, and I will make you fishers of men." 
 // Matthew 5:3-48. The sermon begins in verse 2, so verses 1 and 2 stay black.
 for (let v = 3; v <= 48; v++) RED[`matthew/5/${v}`] = "all";
 
+// Matthew 6:1-34. The whole chapter is the words of Jesus.
+for (let v = 1; v <= 34; v++) RED[`matthew/6/${v}`] = "all";
+
 // John 3. Nicodemus speaks in verses 2, 4 and 9, and John's own words begin again at verse 22.
 RED["john/3/3"] = "unto him, ";
 RED["john/3/5"] = "Jesus answered, ";
