@@ -3,17 +3,25 @@
  *
  * Each entry is keyed "book/chapter/verse". The value is one of:
  *   "all"                    the whole verse is red
+ *   { words }                exactly these words are red, and the rest of the verse stays black
  *   "words just before"      everything after those words is red
  *   { after, until }         red begins after `after` and ends just before `until`
  * If the words given are not found in the verse exactly, nothing in that verse is made red.
  * Only colors are changed; the Bible text itself is never touched.
  */
-type Rule = string | { after: string; until: string };
+type Rule = string | { words: string } | { after: string; until: string };
 
 const RED: Record<string, Rule> = {};
 
 // Matthew 3:15. John the Baptist and the narrator stay black.
 RED["matthew/3/15"] = { after: "unto him, ", until: " Then he suffered him" };
+
+// Matthew 4. The words Jesus spoke, in the order they come.
+RED["matthew/4/4"] = { words: "It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God." };
+RED["matthew/4/7"] = { words: "It is written again, Thou shalt not tempt the Lord thy God." };
+RED["matthew/4/10"] = { words: "Get thee hence, Satan: for it is written, Thou shalt worship the Lord thy God, and him only shalt thou serve." };
+RED["matthew/4/17"] = { words: "Repent: for the kingdom of heaven is at hand." };
+RED["matthew/4/19"] = { words: "Follow me, and I will make you fishers of men." };
 
 // Matthew 5:3-48. The sermon begins in verse 2, so verses 1 and 2 stay black.
 for (let v = 3; v <= 48; v++) RED[`matthew/5/${v}`] = "all";
@@ -35,6 +43,11 @@ export function splitRed(key: string, text: string): { before: string; red: stri
     if (at < 0) return null;
     const cut = at + rule.length;
     return { before: text.slice(0, cut), red: text.slice(cut), after: "" };
+  }
+  if ("words" in rule) {
+    const at = text.indexOf(rule.words);
+    if (at < 0) return null;
+    return { before: text.slice(0, at), red: rule.words, after: text.slice(at + rule.words.length) };
   }
   const start = text.indexOf(rule.after);
   if (start < 0) return null;
