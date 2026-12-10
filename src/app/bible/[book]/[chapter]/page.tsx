@@ -99,10 +99,11 @@ export default async function ChapterPage({ params }: { params: Params }) {
                 <sup className="mr-1.5 font-sans text-[0.7rem] font-bold text-brick">{v.number}</sup>
                 {split ? (
                   <>
-                    {split.black && <VerseText text={split.black} />}
+                    {split.before && <VerseText text={split.before} />}
                     <span className="jesus">
                       <VerseText text={split.red} />
                     </span>
+                    {split.after && <VerseText text={split.after} />}
                   </>
                 ) : (
                   <VerseText text={v.text} />
