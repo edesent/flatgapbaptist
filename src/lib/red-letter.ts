@@ -1,11 +1,19 @@
 /**
- * SAMPLE of the words of Jesus in red. This is a look-and-feel preview, not the finished feature.
+ * The words of Jesus in red. This is the preview list, built up a little at a time.
  *
- * Only two chapters are marked so far: Matthew 5 and John 3. Each entry is keyed "book/chapter/verse".
- * The value is either "all" (the whole verse is red) or the words just before Jesus begins to speak
- * (everything after them is red). If those words are not found in the verse, nothing is made red.
+ * Each entry is keyed "book/chapter/verse". The value is one of:
+ *   "all"                    the whole verse is red
+ *   "words just before"      everything after those words is red
+ *   { after, until }         red begins after `after` and ends just before `until`
+ * If the words given are not found in the verse exactly, nothing in that verse is made red.
+ * Only colors are changed; the Bible text itself is never touched.
  */
-const RED: Record<string, string> = {};
+type Rule = string | { after: string; until: string };
+
+const RED: Record<string, Rule> = {};
+
+// Matthew 3:15. John the Baptist and the narrator stay black.
+RED["matthew/3/15"] = { after: "unto him, ", until: " Then he suffered him" };
 
 // Matthew 5:3-48. The sermon begins in verse 2, so verses 1 and 2 stay black.
 for (let v = 3; v <= 48; v++) RED[`matthew/5/${v}`] = "all";
@@ -17,15 +25,23 @@ RED["john/3/10"] = "unto him, ";
 for (const v of [6, 7, 8]) RED[`john/3/${v}`] = "all";
 for (let v = 11; v <= 21; v++) RED[`john/3/${v}`] = "all";
 
-/** Splits a verse into the black words and the red words. Returns null when the verse has no red. */
-export function splitRed(key: string, text: string): { black: string; red: string } | null {
+/** Splits a verse into the black words before, the red words, and the black words after. Returns null when the verse has no red. */
+export function splitRed(key: string, text: string): { before: string; red: string; after: string } | null {
   const rule = RED[key];
   if (!rule) return null;
-  if (rule === "all") return { black: "", red: text };
-  const at = text.indexOf(rule);
-  if (at < 0) return null;
-  const cut = at + rule.length;
-  return { black: text.slice(0, cut), red: text.slice(cut) };
+  if (rule === "all") return { before: "", red: text, after: "" };
+  if (typeof rule === "string") {
+    const at = text.indexOf(rule);
+    if (at < 0) return null;
+    const cut = at + rule.length;
+    return { before: text.slice(0, cut), red: text.slice(cut), after: "" };
+  }
+  const start = text.indexOf(rule.after);
+  if (start < 0) return null;
+  const from = start + rule.after.length;
+  const end = text.indexOf(rule.until, from);
+  if (end < 0) return null;
+  return { before: text.slice(0, from), red: text.slice(from, end), after: text.slice(end) };
 }
 
 /** True when any verse of this chapter has red words in it. */
