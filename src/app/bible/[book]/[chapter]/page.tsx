@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import RedLetterToggle from "@/components/RedLetterToggle";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
 import { allChapters, chapterName, loadBible } from "@/lib/bible";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
+import { chapterHasRed, splitRed } from "@/lib/red-letter";
 
 // Only the 1,189 real chapters exist; anything else is a "not found" page.
 export const dynamicParams = false;
@@ -42,6 +44,7 @@ export default async function ChapterPage({ params }: { params: Params }) {
   if (!found) notFound();
   const { here, prev, next } = found;
   const { book, chapter } = here;
+  const hasRed = chapterHasRed(book.slug, chapter.number);
 
   const step = (target: typeof prev, label: string, side: "left" | "right") =>
     target ? (
@@ -59,6 +62,8 @@ export default async function ChapterPage({ params }: { params: Params }) {
 
   return (
     <>
+      {/* The words of Jesus are a deep red that stays easy to read on the page. The button on the page switches them to plain black. */}
+      <style>{`.jesus { color: #9a1b1b; } html[data-red="off"] .jesus { color: inherit; }`}</style>
       <SiteHeader />
       <section className="wrap pt-10 pb-16 md:pt-14 md:pb-24">
         <p className="kicker">
@@ -77,13 +82,32 @@ export default async function ChapterPage({ params }: { params: Params }) {
           <p className="mt-4 max-w-[40rem] text-[1.1rem] italic leading-[1.6] text-ink-soft md:text-[1.2rem]">{PSALM_TITLES[chapter.number]}</p>
         )}
 
+        {hasRed && (
+          <div className="mt-6 max-w-[40rem]">
+            <RedLetterToggle />
+          </div>
+        )}
+
         <div className="mt-8 max-w-[40rem]">
-          {chapter.verses.map((v) => (
-            <p key={v.number} id={`v${v.number}`} className="scroll-mt-6 py-1 text-[1.2rem] leading-[1.75] target:bg-paper-deep md:text-[1.3rem]">
-              <sup className="mr-1.5 font-sans text-[0.7rem] font-bold text-brick">{v.number}</sup>
-              <VerseText text={v.text} />
-            </p>
-          ))}
+          {chapter.verses.map((v) => {
+            const split = splitRed(`${book.slug}/${chapter.number}/${v.number}`, v.text);
+            return (
+              <p key={v.number} id={`v${v.number}`} className="scroll-mt-6 py-1 text-[1.2rem] leading-[1.75] target:bg-paper-deep md:text-[1.3rem]">
+                <sup className="mr-1.5 font-sans text-[0.7rem] font-bold text-brick">{v.number}</sup>
+                {split ? (
+                  <>
+                    {split.before && <VerseText text={split.before} />}
+                    <span className="jesus">
+                      <VerseText text={split.red} />
+                    </span>
+                    {split.after && <VerseText text={split.after} />}
+                  </>
+                ) : (
+                  <VerseText text={v.text} />
+                )}
+              </p>
+            );
+          })}
         </div>
 
         <nav aria-label="Chapters" className="mt-12 flex max-w-[40rem] items-center justify-between gap-4 border-t border-rule pt-6">
