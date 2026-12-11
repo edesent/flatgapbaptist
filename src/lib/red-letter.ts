@@ -32,6 +32,19 @@ for (let v = 1; v <= 34; v++) RED[`matthew/6/${v}`] = "all";
 // Matthew 7:1-27. The sermon continues; verses 28 and 29 are the narrator's words and stay black.
 for (let v = 1; v <= 27; v++) RED[`matthew/7/${v}`] = "all";
 
+// Matthew 8. The words Jesus spoke, in the order they come.
+RED["matthew/8/3"] = { words: "I will; be thou clean." };
+RED["matthew/8/4"] = { words: "See thou tell no man; but go thy way, shew thyself to the priest, and offer the gift that Moses commanded, for a testimony unto them." };
+RED["matthew/8/7"] = { words: "I will come and heal him." };
+RED["matthew/8/10"] = { words: "Verily I say unto you, I have not found so great faith, no, not in Israel." };
+RED["matthew/8/11"] = "all";
+RED["matthew/8/12"] = "all";
+RED["matthew/8/13"] = { words: "Go thy way; and as thou hast believed, so be it done unto thee." };
+RED["matthew/8/20"] = { words: "The foxes have holes, and the birds of the air have nests; but the Son of man hath not where to lay his head." };
+RED["matthew/8/22"] = { words: "Follow me; and let the dead bury their dead." };
+RED["matthew/8/26"] = { words: "Why are ye fearful, O ye of little faith?" };
+RED["matthew/8/32"] = { words: "Go." };
+
 // John 3. Nicodemus speaks in verses 2, 4 and 9, and John's own words begin again at verse 22.
 RED["john/3/3"] = "unto him, ";
 RED["john/3/5"] = "Jesus answered, ";
