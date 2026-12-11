@@ -45,13 +45,6 @@ RED["matthew/8/22"] = { words: "Follow me; and let the dead bury their dead." };
 RED["matthew/8/26"] = { words: "Why are ye fearful, O ye of little faith?" };
 RED["matthew/8/32"] = { words: "Go." };
 
-// John 3. Nicodemus speaks in verses 2, 4 and 9, and John's own words begin again at verse 22.
-RED["john/3/3"] = "unto him, ";
-RED["john/3/5"] = "Jesus answered, ";
-RED["john/3/10"] = "unto him, ";
-for (const v of [6, 7, 8]) RED[`john/3/${v}`] = "all";
-for (let v = 11; v <= 21; v++) RED[`john/3/${v}`] = "all";
-
 /** Splits a verse into the black words before, the red words, and the black words after. Returns null when the verse has no red. */
 export function splitRed(key: string, text: string): { before: string; red: string; after: string } | null {
   const rule = RED[key];
