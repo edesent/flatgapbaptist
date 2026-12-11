@@ -15,7 +15,7 @@ export const CHAT = {
   brandColor: "#1d1b17",
   /** Pastor Eric's face, so visitors see they are writing to a person. */
   agentIcon: "/photos/pastor-face.jpg",
-  greeting: "Thanks for visiting our site. Feel free to ask me anything!",
+  greeting: "Thanks for visiting our site. If you have any questions, I'm happy to help!",
   formSubtitle: "Leave your name and a number or email and Pastor Eric will get back to you.",
   /** The title at the top of the chat window. */
   headerTitle: "Chat with me",
