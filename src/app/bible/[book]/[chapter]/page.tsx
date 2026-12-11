@@ -85,9 +85,6 @@ export default async function ChapterPage({ params }: { params: Params }) {
         {hasRed && (
           <div className="mt-6 max-w-[40rem]">
             <RedLetterToggle />
-            <p className="mt-3 font-sans text-[0.9rem] text-ink-soft">
-              Preview only: the words of Jesus are marked in red in just a few places so far.
-            </p>
           </div>
         )}
 
