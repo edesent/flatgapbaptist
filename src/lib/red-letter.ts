@@ -69,6 +69,15 @@ RED["matthew/9/38"] = "all";
 RED["matthew/10/5"] = { words: "Go not into the way of the Gentiles, and into any city of the Samaritans enter ye not:" };
 for (let v = 6; v <= 42; v++) RED[`matthew/10/${v}`] = "all";
 
+// Matthew 11. Verses 1-3 and 20 are the narrator's and stay black.
+RED["matthew/11/4"] = { words: "Go and shew John again those things which ye do hear and see:" };
+for (let v = 5; v <= 6; v++) RED[`matthew/11/${v}`] = "all";
+RED["matthew/11/7"] = { words: "What went ye out into the wilderness to see? A reed shaken with the wind?" };
+for (let v = 8; v <= 19; v++) RED[`matthew/11/${v}`] = "all";
+for (let v = 21; v <= 24; v++) RED[`matthew/11/${v}`] = "all";
+RED["matthew/11/25"] = { words: "I thank thee, O Father, Lord of heaven and earth, because thou hast hid these things from the wise and prudent, and hast revealed them unto babes." };
+for (let v = 26; v <= 30; v++) RED[`matthew/11/${v}`] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
