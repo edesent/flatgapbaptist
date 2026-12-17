@@ -7,7 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
 import { allChapters, chapterName, loadBible } from "@/lib/bible";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
-import { chapterHasRed, splitRed } from "@/lib/red-letter";
+import { chapterHasRed, redSegments } from "@/lib/red-letter";
 
 // Only the 1,189 real chapters exist; anything else is a "not found" page.
 export const dynamicParams = false;
@@ -90,17 +90,21 @@ export default async function ChapterPage({ params }: { params: Params }) {
 
         <div className="mt-8 max-w-[40rem]">
           {chapter.verses.map((v) => {
-            const split = splitRed(`${book.slug}/${chapter.number}/${v.number}`, v.text);
+            const split = redSegments(`${book.slug}/${chapter.number}/${v.number}`, v.text);
             return (
               <p key={v.number} id={`v${v.number}`} className="scroll-mt-6 py-1 text-[1.2rem] leading-[1.75] target:bg-paper-deep md:text-[1.3rem]">
                 <sup className="mr-1.5 font-sans text-[0.7rem] font-bold text-brick">{v.number}</sup>
                 {split ? (
                   <>
-                    {split.before && <VerseText text={split.before} />}
-                    <span className="jesus">
-                      <VerseText text={split.red} />
-                    </span>
-                    {split.after && <VerseText text={split.after} />}
+                    {split.map((piece, i) =>
+                      piece.red ? (
+                        <span key={i} className="jesus">
+                          <VerseText text={piece.text} />
+                        </span>
+                      ) : (
+                        <VerseText key={i} text={piece.text} />
+                      ),
+                    )}
                   </>
                 ) : (
                   <VerseText text={v.text} />
