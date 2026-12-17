@@ -59,6 +59,7 @@ export function splitRed(key: string, text: string): { before: string; red: stri
     const cut = at + rule.length;
     return { before: text.slice(0, cut), red: text.slice(cut), after: "" };
   }
+  if ("parts" in rule) return null;
   if ("words" in rule) {
     const at = text.indexOf(rule.words);
     if (at < 0) return null;
