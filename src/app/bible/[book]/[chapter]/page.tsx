@@ -7,7 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
 import { allChapters, chapterName, loadBible } from "@/lib/bible";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
-import { chapterHasRed, splitRed } from "@/lib/red-letter";
+import { chapterHasRed, redSegments } from "@/lib/red-letter";
 
 // Only the 1,189 real chapters exist; anything else is a "not found" page.
 export const dynamicParams = false;
