@@ -9,7 +9,7 @@
  * If the words given are not found in the verse exactly, nothing in that verse is made red.
  * Only colors are changed; the Bible text itself is never touched.
  */
-type Rule = string | { words: string } | { after: string; until: string };
+type Rule = string | { words: string } | { after: string; until: string } | { parts: string[] };
 
 const RED: Record<string, Rule> = {};
 
