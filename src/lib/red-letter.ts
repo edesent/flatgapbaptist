@@ -45,6 +45,9 @@ RED["matthew/8/22"] = { words: "Follow me; and let the dead bury their dead." };
 RED["matthew/8/26"] = { words: "Why are ye fearful, O ye of little faith?" };
 RED["matthew/8/32"] = { words: "Go." };
 
+// Matthew 9. The words Jesus spoke, in the order they come.
+RED["matthew/9/2"] = { words: "Son, be of good cheer; thy sins be forgiven thee." };
+
 /** Splits a verse into the black words before, the red words, and the black words after. Returns null when the verse has no red. */
 export function splitRed(key: string, text: string): { before: string; red: string; after: string } | null {
   const rule = RED[key];
