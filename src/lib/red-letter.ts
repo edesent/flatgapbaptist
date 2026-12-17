@@ -69,6 +69,29 @@ RED["matthew/9/38"] = "all";
 RED["matthew/10/5"] = { words: "Go not into the way of the Gentiles, and into any city of the Samaritans enter ye not:" };
 for (let v = 6; v <= 42; v++) RED[`matthew/10/${v}`] = "all";
 
+// Matthew 11. Verses 1-3 and 20 are the narrator's and stay black.
+RED["matthew/11/4"] = { words: "Go and shew John again those things which ye do hear and see:" };
+for (let v = 5; v <= 6; v++) RED[`matthew/11/${v}`] = "all";
+RED["matthew/11/7"] = { words: "What went ye out into the wilderness to see? A reed shaken with the wind?" };
+for (let v = 8; v <= 19; v++) RED[`matthew/11/${v}`] = "all";
+for (let v = 21; v <= 24; v++) RED[`matthew/11/${v}`] = "all";
+RED["matthew/11/25"] = { words: "I thank thee, O Father, Lord of heaven and earth, because thou hast hid these things from the wise and prudent, and hast revealed them unto babes." };
+for (let v = 26; v <= 30; v++) RED[`matthew/11/${v}`] = "all";
+
+// Matthew 12. The words Jesus spoke, in the order they come.
+RED["matthew/12/3"] = { words: "Have ye not read what David did, when he was an hungred, and they that were with him;" };
+for (let v = 4; v <= 8; v++) RED[`matthew/12/${v}`] = "all";
+RED["matthew/12/11"] = { words: "What man shall there be among you, that shall have one sheep, and if it fall into a pit on the sabbath day, will he not lay hold on it, and lift it out?" };
+RED["matthew/12/12"] = "all";
+RED["matthew/12/13"] = { words: "Stretch forth thine hand." };
+RED["matthew/12/25"] = { words: "Every kingdom divided against itself is brought to desolation; and every city or house divided against itself shall not stand:" };
+for (let v = 26; v <= 37; v++) RED[`matthew/12/${v}`] = "all";
+RED["matthew/12/39"] = { words: "An evil and adulterous generation seeketh after a sign; and there shall no sign be given to it, but the sign of the prophet Jonas:" };
+for (let v = 40; v <= 45; v++) RED[`matthew/12/${v}`] = "all";
+RED["matthew/12/48"] = { words: "Who is my mother? and who are my brethren?" };
+RED["matthew/12/49"] = { words: "Behold my mother and my brethren!" };
+RED["matthew/12/50"] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
