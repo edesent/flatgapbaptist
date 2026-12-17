@@ -65,6 +65,10 @@ RED["matthew/9/30"] = { words: "See that no man know it." };
 RED["matthew/9/37"] = { words: "The harvest truly is plenteous, but the labourers are few;" };
 RED["matthew/9/38"] = "all";
 
+// Matthew 10. Verse 5 begins with the narrator; verses 6 through 42 are all the words of Jesus.
+RED["matthew/10/5"] = { words: "Go not into the way of the Gentiles, and into any city of the Samaritans enter ye not:" };
+for (let v = 6; v <= 42; v++) RED[`matthew/10/${v}`] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
