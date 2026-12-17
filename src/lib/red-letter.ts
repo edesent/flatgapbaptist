@@ -47,6 +47,48 @@ RED["matthew/8/32"] = { words: "Go." };
 
 // Matthew 9. The words Jesus spoke, in the order they come.
 RED["matthew/9/2"] = { words: "Son, be of good cheer; thy sins be forgiven thee." };
+RED["matthew/9/4"] = { words: "Wherefore think ye evil in your hearts?" };
+RED["matthew/9/5"] = "all";
+// Verse 6 has two red parts; the words in parentheses are the narrator's and stay black.
+RED["matthew/9/6"] = { parts: ["But that ye may know that the Son of man hath power on earth to forgive sins,", "Arise, take up thy bed, and go unto thine house."] };
+RED["matthew/9/9"] = { words: "Follow me." };
+RED["matthew/9/12"] = { words: "They that be whole need not a physician, but they that are sick." };
+RED["matthew/9/13"] = "all";
+RED["matthew/9/15"] = { words: "Can the children of the bridechamber mourn, as long as the bridegroom is with them? but the days will come, when the bridegroom shall be taken from them, and then shall they fast." };
+RED["matthew/9/16"] = "all";
+RED["matthew/9/17"] = "all";
+RED["matthew/9/22"] = { words: "Daughter, be of good comfort; thy faith hath made thee whole." };
+RED["matthew/9/24"] = { words: "Give place: for the maid is not dead, but sleepeth." };
+RED["matthew/9/28"] = { words: "Believe ye that I am able to do this?" };
+RED["matthew/9/29"] = { words: "According to your faith be it unto you." };
+RED["matthew/9/30"] = { words: "See that no man know it." };
+RED["matthew/9/37"] = { words: "The harvest truly is plenteous, but the labourers are few;" };
+RED["matthew/9/38"] = "all";
+
+/** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
+export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
+  const rule = RED[key];
+  if (rule && typeof rule === "object" && "parts" in rule) {
+    const out: { text: string; red: boolean }[] = [];
+    let pos = 0;
+    for (const part of rule.parts) {
+      const at = text.indexOf(part, pos);
+      if (at < 0) return null;
+      if (at > pos) out.push({ text: text.slice(pos, at), red: false });
+      out.push({ text: part, red: true });
+      pos = at + part.length;
+    }
+    if (pos < text.length) out.push({ text: text.slice(pos), red: false });
+    return out;
+  }
+  const s = splitRed(key, text);
+  if (!s) return null;
+  return [
+    { text: s.before, red: false },
+    { text: s.red, red: true },
+    { text: s.after, red: false },
+  ].filter((p) => p.text);
+}
 
 /** Splits a verse into the black words before, the red words, and the black words after. Returns null when the verse has no red. */
 export function splitRed(key: string, text: string): { before: string; red: string; after: string } | null {
