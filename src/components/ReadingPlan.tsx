@@ -143,8 +143,7 @@ export default function ReadingPlan({ plan }: { plan: PlanDay[] }) {
                   </span>
                 )}
               </summary>
-              {/* On a phone the days stack in one column. On wider screens they fill each row from left to right. */}
-              <ul className="grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
+              <ul>
                 {plan.slice(first - 1, first - 1 + count).map((d) => {
                   const isToday = d.day === todayNum;
                   const isDone = done.has(d.day);
