@@ -70,7 +70,7 @@ export default function ReadingPlan({ plan }: { plan: PlanDay[] }) {
                 type="button"
                 onClick={() => toggle(todayNum)}
                 aria-pressed={done.has(todayNum)}
-                className={done.has(todayNum) ? "btn btn-ghost" : "btn btn-ghost"}
+                className="btn btn-ghost"
               >
                 {done.has(todayNum) ? "✓ Done for today. Tap to undo" : "Mark today done"}
               </button>
