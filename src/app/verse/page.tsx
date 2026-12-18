@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VerseOfTheDay from "@/components/VerseOfTheDay";
 import { loadDailyVerses } from "@/lib/daily-verse";
+import { loadPlanVerses } from "@/lib/plan-verses";
 
 export const metadata: Metadata = {
   title: "A verse to meditate on",
