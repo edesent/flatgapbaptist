@@ -26,9 +26,16 @@ export default function HomeReading({ plan }: { plan: PlanDay[] }) {
         {MONTH_NAMES[today.month - 1]} {today.day}
       </p>
       {n ? (
-        <p className="mt-4 text-[1.5rem] leading-relaxed md:text-[1.9rem]">
-          <ReadingLinks day={plan[n - 1]} />
-        </p>
+        <>
+          <p className="mt-4 text-[1.5rem] leading-relaxed md:text-[1.9rem]">
+            <ReadingLinks day={plan[n - 1]} />
+          </p>
+          <p className="mt-6">
+            <Link href={`/reading-plan/day/${n}`} className="btn">
+              Read all of today’s chapters together
+            </Link>
+          </p>
+        </>
       ) : (
         <p className="mt-4 text-[1.3rem] leading-relaxed">Today is Leap Day, so there is no new reading. It is a good day to catch up.</p>
       )}
