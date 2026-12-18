@@ -176,6 +176,11 @@ export default function ReadingPlan({ plan }: { plan: PlanDay[] }) {
                         <p className="mt-1 text-[1.2rem] leading-snug">
                           <ReadingLinks day={d} />
                         </p>
+                        <p className="mt-1 font-sans text-[0.95rem]">
+                          <Link href={`/reading-plan/day/${d.day}`} className="link">
+                            Read it all together →
+                          </Link>
+                        </p>
                       </div>
                     </li>
                   );
