@@ -26,9 +26,9 @@ export default async function ReadingPlanPage() {
             Genesis 1 and ends on December 31 with Revelation 22.
           </p>
           <p>
-            Everyone reads the same chapters on the same day, so we can read together as a church. We should spend additional time
-            talking with God and meditating on His Word, but most of us will only need around 15 to 20 minutes to just read this
-            amount.
+            Everyone reads the same chapters on the same day, so we can read together as a church. Most of us will only need around
+            15 to 20 minutes every day to read this amount. We should also spend additional time talking with God and meditating on
+            His Word as often as possible. God is pleased when we put Him first!
           </p>
         </div>
         <ReadingPlan plan={plan} />
