@@ -39,7 +39,7 @@ export default function DayDone({ day }: { day: number }) {
 
   return (
     <button type="button" onClick={toggle} disabled={done === null} aria-pressed={done === true} className={done ? "btn btn-ghost" : "btn"}>
-      {done ? "✓ Marked done. Tap to undo" : "Mark this day done"}
+      {done ? "Great job! Another day in God’s Word completed! (Tap to undo.)" : "Mark this day done"}
     </button>
   );
 }
