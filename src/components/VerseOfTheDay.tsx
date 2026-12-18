@@ -5,18 +5,20 @@ import { useEffect, useState } from "react";
 import VerseText from "@/components/VerseText";
 import { naturePhotos } from "@/content/nature-photos";
 import { dailyIndex, easternDayLabel, easternDayNumber, type DailyVerse } from "@/lib/daily-pick";
+import { easternToday, planDayNumber } from "@/lib/plan-date";
 
 // The verse page imports this type from here.
 export type { DailyVerse } from "@/lib/daily-pick";
 
 /**
- * Shows one verse per day, changing at midnight Eastern time. The verses are
+ * Shows one verse per day, changing at midnight Eastern time. When the Bible-in-a-year plan has a
+ * verse for today, that verse (taken from today's reading) is shown. Otherwise the verses are
  * stepped through in a scattered (but fixed) order so neighboring days aren't
  * from the same part of the Bible, and the cycle repeats once all have been shown.
  * A nature photo shows below the verse, changing on the same day. The home page
  * picks its verse the same way, so the two pages always agree.
  */
-export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
+export default function VerseOfTheDay({ verses, planVerses = [] }: { verses: DailyVerse[]; planVerses?: (DailyVerse | null)[] }) {
   const [day, setDay] = useState<number | null>(null);
   const [label, setLabel] = useState("");
   const [photoFailed, setPhotoFailed] = useState(false);
