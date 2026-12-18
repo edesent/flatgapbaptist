@@ -62,14 +62,19 @@ export default function ReadingPlan({ plan }: { plan: PlanDay[] }) {
             <p className="mt-4 text-[1.5rem] leading-relaxed md:text-[1.9rem]">
               <ReadingLinks day={plan[todayNum - 1]} />
             </p>
-            <button
-              type="button"
-              onClick={() => toggle(todayNum)}
-              aria-pressed={done.has(todayNum)}
-              className={done.has(todayNum) ? "btn btn-ghost mt-6" : "btn mt-6"}
-            >
-              {done.has(todayNum) ? "✓ Done for today. Tap to undo" : "Mark today done"}
-            </button>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <Link href={`/reading-plan/day/${todayNum}`} className="btn">
+                Read all of today’s chapters together
+              </Link>
+              <button
+                type="button"
+                onClick={() => toggle(todayNum)}
+                aria-pressed={done.has(todayNum)}
+                className={done.has(todayNum) ? "btn btn-ghost" : "btn btn-ghost"}
+              >
+                {done.has(todayNum) ? "✓ Done for today. Tap to undo" : "Mark today done"}
+              </button>
+            </div>
           </>
         ) : isLeapDay ? (
           <p className="mt-4 text-[1.3rem] leading-relaxed">
