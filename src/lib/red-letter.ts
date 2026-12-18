@@ -139,6 +139,7 @@ RED["matthew/16/8"] = { words: "O ye of little faith, why reason ye among yourse
 for (let v = 9; v <= 11; v++) RED[`matthew/16/${v}`] = "all";
 RED["matthew/16/13"] = { words: "Whom do men say that I the Son of man am?" };
 RED["matthew/16/15"] = { words: "But whom say ye that I am?" };
+RED["matthew/16/17"] = { words: "Blessed art thou, Simon Bar-jona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven." };
 for (let v = 18; v <= 19; v++) RED[`matthew/16/${v}`] = "all";
 RED["matthew/16/23"] = { words: "Get thee behind me, Satan: thou art an offence unto me: for thou savourest not the things that be of God, but those that be of men." };
 RED["matthew/16/24"] = { words: "If any man will come after me, let him deny himself, and take up his cross, and follow me." };
