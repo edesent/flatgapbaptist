@@ -1,5 +1,6 @@
 import FlatGapMap from "@/components/FlatGapMap";
 import HomeVerse from "@/components/HomeVerse";
+import HomeReading from "@/components/HomeReading";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import Phone from "@/components/Phone";
