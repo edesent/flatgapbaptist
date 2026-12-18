@@ -90,7 +90,11 @@ export default async function ReadingDayPage({ params }: { params: Params }) {
 
         <div className="mt-8 max-w-[40rem]">
           {chapters.map(({ book, chapter, bare }, idx) => (
-            <article key={`${book.slug}-${chapter.number}`} className={idx > 0 ? "mt-14 border-t border-rule pt-10" : ""}>
+            <article
+              key={`${book.slug}-${chapter.number}`}
+              id={`${book.slug}-${chapter.number}`}
+              className={`scroll-mt-6 ${idx > 0 ? "mt-14 border-t border-rule pt-10" : ""}`}
+            >
               <h2 className="font-display text-[1.9rem] leading-tight md:text-[2.4rem]">
                 <Link href={`/bible/${book.slug}/${chapter.number}`} className="hover:text-brick">
                   {bare ? book.name : `${chapterName(book.name)} ${chapter.number}`}
