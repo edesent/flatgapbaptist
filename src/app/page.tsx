@@ -55,6 +55,7 @@ export default async function Home() {
   const verses = await loadDailyVerses().catch(() => []);
   // Same idea for the Bible-in-a-year box: if the Bible text can't be loaded, the box is simply left out until the next refresh.
   const plan = await loadBible().then(buildPlan).catch(() => null);
+  const planVerses = await loadPlanVerses().catch(() => []);
   const nextList = nextServices();
   const events = upcoming(12).filter((e) => e.kind === "event");
   const trunkOrTreat = allEvents.find((e) => e.title === "Trunk or Treat");
