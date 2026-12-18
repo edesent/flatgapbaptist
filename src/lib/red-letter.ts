@@ -130,7 +130,7 @@ RED["matthew/15/28"] = { words: "O woman, great is thy faith: be it unto thee ev
 RED["matthew/15/32"] = { words: "I have compassion on the multitude, because they continue with me now three days, and have nothing to eat: and I will not send them away fasting, lest they faint in the way." };
 RED["matthew/15/34"] = { words: "How many loaves have ye?" };
 
-// Matthew 16. Verse 17 is left black for now: the site spells the name "Barjona".
+// Matthew 16.
 RED["matthew/16/2"] = { words: "When it is evening, ye say, It will be fair weather: for the sky is red." };
 RED["matthew/16/3"] = "all";
 RED["matthew/16/4"] = { words: "A wicked and adulterous generation seeketh after a sign; and there shall no sign be given unto it, but the sign of the prophet Jonas." };
