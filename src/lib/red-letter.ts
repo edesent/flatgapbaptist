@@ -130,6 +130,41 @@ RED["matthew/15/28"] = { words: "O woman, great is thy faith: be it unto thee ev
 RED["matthew/15/32"] = { words: "I have compassion on the multitude, because they continue with me now three days, and have nothing to eat: and I will not send them away fasting, lest they faint in the way." };
 RED["matthew/15/34"] = { words: "How many loaves have ye?" };
 
+// Matthew 16.
+RED["matthew/16/2"] = { words: "When it is evening, ye say, It will be fair weather: for the sky is red." };
+RED["matthew/16/3"] = "all";
+RED["matthew/16/4"] = { words: "A wicked and adulterous generation seeketh after a sign; and there shall no sign be given unto it, but the sign of the prophet Jonas." };
+RED["matthew/16/6"] = { words: "Take heed and beware of the leaven of the Pharisees and of the Sadducees." };
+RED["matthew/16/8"] = { words: "O ye of little faith, why reason ye among yourselves, because ye have brought no bread?" };
+for (let v = 9; v <= 11; v++) RED[`matthew/16/${v}`] = "all";
+RED["matthew/16/13"] = { words: "Whom do men say that I the Son of man am?" };
+RED["matthew/16/15"] = { words: "But whom say ye that I am?" };
+RED["matthew/16/17"] = { words: "Blessed art thou, Simon Bar-jona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven." };
+for (let v = 18; v <= 19; v++) RED[`matthew/16/${v}`] = "all";
+RED["matthew/16/23"] = { words: "Get thee behind me, Satan: thou art an offence unto me: for thou savourest not the things that be of God, but those that be of men." };
+RED["matthew/16/24"] = { words: "If any man will come after me, let him deny himself, and take up his cross, and follow me." };
+for (let v = 25; v <= 28; v++) RED[`matthew/16/${v}`] = "all";
+
+// Matthew 17.
+RED["matthew/17/7"] = { words: "Arise, and be not afraid." };
+RED["matthew/17/9"] = { words: "Tell the vision to no man, until the Son of man be risen again from the dead." };
+RED["matthew/17/11"] = { words: "Elias truly shall first come, and restore all things." };
+RED["matthew/17/12"] = "all";
+RED["matthew/17/17"] = { words: "O faithless and perverse generation, how long shall I be with you? how long shall I suffer you? bring him hither to me." };
+RED["matthew/17/20"] = { words: "Because of your unbelief: for verily I say unto you, If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you." };
+RED["matthew/17/21"] = "all";
+RED["matthew/17/22"] = { words: "The Son of man shall be betrayed into the hands of men:" };
+RED["matthew/17/23"] = { words: "And they shall kill him, and the third day he shall be raised again." };
+RED["matthew/17/25"] = { words: "What thinkest thou, Simon? of whom do the kings of the earth take custom or tribute? of their own children, or of strangers?" };
+RED["matthew/17/26"] = { words: "Then are the children free." };
+RED["matthew/17/27"] = "all";
+
+// Matthew 18.
+RED["matthew/18/3"] = { words: "Verily I say unto you, Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven." };
+for (let v = 4; v <= 20; v++) RED[`matthew/18/${v}`] = "all";
+RED["matthew/18/22"] = { words: "I say not unto thee, Until seven times: but, Until seventy times seven." };
+for (let v = 23; v <= 35; v++) RED[`matthew/18/${v}`] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
