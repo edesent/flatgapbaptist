@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 /** A new verse and photo each day. The verse comes from our own King James text and is chosen in the visitor's browser by Eastern-time date, so it changes at midnight Eastern. The home page picks its verse the same way, so the two always agree. */
 export default async function VersePage() {
   const verses = await loadDailyVerses();
+  // If the plan's verses can't be worked out, the page just uses the general list.
+  const planVerses = await loadPlanVerses().catch(() => []);
   return (
     <>
       <SiteHeader />
