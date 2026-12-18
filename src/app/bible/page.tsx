@@ -40,6 +40,11 @@ export default async function BiblePage() {
         <h1 className="mt-3 font-display text-[2.6rem] leading-[1.02] md:text-[4rem]">King James Bible</h1>
         <p className="mt-6 max-w-[40rem] text-[1.1rem] leading-relaxed">Search for a verse or a word, or choose a book and a chapter to read.</p>
         <BibleSearch />
+        <p className="mt-8 font-sans text-[1.1rem] font-semibold">
+          <Link href="/reading-plan" className="link">
+            Read the whole Bible in a year with our daily reading plan →
+          </Link>
+        </p>
         <BookList title="Old Testament" books={books.filter((b) => b.testament === "OT")} />
         <BookList title="New Testament" books={books.filter((b) => b.testament === "NT")} />
         <p className="mt-14 max-w-[40rem] font-sans text-[0.85rem] leading-snug text-ink-soft">
