@@ -92,6 +92,44 @@ RED["matthew/12/48"] = { words: "Who is my mother? and who are my brethren?" };
 RED["matthew/12/49"] = { words: "Behold my mother and my brethren!" };
 RED["matthew/12/50"] = "all";
 
+// Matthew 13. The words Jesus spoke, in the order they come.
+RED["matthew/13/3"] = { words: "Behold, a sower went forth to sow;" };
+for (let v = 4; v <= 9; v++) RED[`matthew/13/${v}`] = "all";
+RED["matthew/13/11"] = { words: "Because it is given unto you to know the mysteries of the kingdom of heaven, but to them it is not given." };
+for (let v = 12; v <= 23; v++) RED[`matthew/13/${v}`] = "all";
+RED["matthew/13/24"] = { words: "The kingdom of heaven is likened unto a man which sowed good seed in his field:" };
+for (let v = 25; v <= 30; v++) RED[`matthew/13/${v}`] = "all";
+RED["matthew/13/31"] = { words: "The kingdom of heaven is like to a grain of mustard seed, which a man took, and sowed in his field:" };
+RED["matthew/13/32"] = "all";
+RED["matthew/13/33"] = { words: "The kingdom of heaven is like unto leaven, which a woman took, and hid in three measures of meal, till the whole was leavened." };
+RED["matthew/13/37"] = { words: "He that soweth the good seed is the Son of man;" };
+for (let v = 38; v <= 50; v++) RED[`matthew/13/${v}`] = "all";
+RED["matthew/13/51"] = { words: "Have ye understood all these things?" };
+RED["matthew/13/52"] = { words: "Therefore every scribe which is instructed unto the kingdom of heaven is like unto a man that is an householder, which bringeth forth out of his treasure things new and old." };
+RED["matthew/13/57"] = { words: "A prophet is not without honour, save in his own country, and in his own house." };
+
+// Matthew 14.
+RED["matthew/14/16"] = { words: "They need not depart; give ye them to eat." };
+RED["matthew/14/18"] = { words: "Bring them hither to me." };
+RED["matthew/14/27"] = { words: "Be of good cheer; it is I; be not afraid." };
+RED["matthew/14/29"] = { words: "Come." };
+RED["matthew/14/31"] = { words: "O thou of little faith, wherefore didst thou doubt?" };
+
+// Matthew 15.
+RED["matthew/15/3"] = { words: "Why do ye also transgress the commandment of God by your tradition?" };
+for (let v = 4; v <= 9; v++) RED[`matthew/15/${v}`] = "all";
+RED["matthew/15/10"] = { words: "Hear, and understand:" };
+RED["matthew/15/11"] = "all";
+RED["matthew/15/13"] = { words: "Every plant, which my heavenly Father hath not planted, shall be rooted up." };
+RED["matthew/15/14"] = "all";
+RED["matthew/15/16"] = { words: "Are ye also yet without understanding?" };
+for (let v = 17; v <= 20; v++) RED[`matthew/15/${v}`] = "all";
+RED["matthew/15/24"] = { words: "I am not sent but unto the lost sheep of the house of Israel." };
+RED["matthew/15/26"] = { words: "It is not meet to take the children's bread, and to cast it to dogs." };
+RED["matthew/15/28"] = { words: "O woman, great is thy faith: be it unto thee even as thou wilt." };
+RED["matthew/15/32"] = { words: "I have compassion on the multitude, because they continue with me now three days, and have nothing to eat: and I will not send them away fasting, lest they faint in the way." };
+RED["matthew/15/34"] = { words: "How many loaves have ye?" };
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
