@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ReadingLinks from "@/components/ReadingLinks";
 import { MONTH_NAMES, easternToday, planDayNumber, type CalendarDay } from "@/lib/plan-date";
