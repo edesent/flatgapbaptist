@@ -26,7 +26,7 @@ export default async function VersePage() {
         <p className="mt-6 max-w-[40rem] text-[1.1rem] leading-relaxed">
           A new verse each day. Read it slowly, and think about it through the day.
         </p>
-        <VerseOfTheDay verses={verses} />
+        <VerseOfTheDay verses={verses} planVerses={planVerses} />
         <noscript>
           <p className="mt-8 max-w-[40rem] text-[1.1rem] leading-relaxed">
             Today’s verse needs JavaScript to appear. You can read the whole Bible on our{" "}
