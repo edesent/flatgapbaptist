@@ -112,8 +112,9 @@ export function buildPlan(books: Book[]): PlanDay[] {
   return plan;
 }
 
-/** "Genesis 1–3", "Psalm 119", "Exodus 40". Used on the printed sheet. */
-export function partLabel(p: PlanPart): string {
+/** "Genesis 1–3", "Psalm 119", "Exodus 40". Used on the printed sheet. On a day that holds several books together, a one-chapter book is just its name ("Jude"). */
+export function partLabel(p: PlanPart, sharedDay = false): string {
+  if (sharedDay && p.chapters.length === 1 && p.chapters[0] === 1) return p.name;
   const name = p.chapters.length === 1 && p.name === "Psalms" ? "Psalm" : p.name;
   const first = p.chapters[0];
   const last = p.chapters[p.chapters.length - 1];
