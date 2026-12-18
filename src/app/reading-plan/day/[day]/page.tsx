@@ -137,6 +137,9 @@ export default async function ReadingDayPage({ params }: { params: Params }) {
             <Link href="/reading-plan" className="btn btn-ghost">
               Back to the plan
             </Link>
+            <Link href="/bible" className="btn btn-ghost">
+              King James Bible
+            </Link>
           </div>
         </div>
 
