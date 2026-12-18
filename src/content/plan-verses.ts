@@ -19,7 +19,7 @@ export const planVerseList: string[] = [
   "Genesis 24:27", // Jan 7: Genesis 24-25
   "Genesis 26:22", // Jan 8: Genesis 26-27
   "Genesis 28:15", // Jan 9: Genesis 28-30
-  "Genesis 32:26", // Jan 10: Genesis 31-32
+  "Genesis 31:3", // Jan 10: Genesis 31-32
   "Genesis 35:3", // Jan 11: Genesis 33-35
   "Genesis 37:28", // Jan 12: Genesis 36-37
   "Genesis 39:9", // Jan 13: Genesis 38-40
