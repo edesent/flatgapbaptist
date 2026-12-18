@@ -26,8 +26,8 @@ export default async function ReadingPlanPage() {
             Genesis 1 and ends on December 31 with Revelation 22.
           </p>
           <p>
-            Everyone reads the same chapters on the same day, so we can read together as a church. Each day is about the same length,
-            usually three or four chapters. Tap a chapter number to read it here on our site.
+            Everyone reads the same chapters on the same day, so we can read together as a church. Each day stays inside one book,
+            and the days are about the same length. Tap a chapter number to read it here on our site.
           </p>
         </div>
         <ReadingPlan plan={plan} />
