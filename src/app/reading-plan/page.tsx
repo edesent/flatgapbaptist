@@ -26,9 +26,9 @@ export default async function ReadingPlanPage() {
             Genesis 1 and ends on December 31 with Revelation 22.
           </p>
           <p>
-            Everyone reads the same chapters on the same day, so we can read together as a church. Each day stays inside one book
-            (except for one short day that holds 2 John, 3 John and Jude together), and the days are about the same length. Tap a
-            chapter number to read it here on our site.
+            Everyone reads the same chapters on the same day, so we can read together as a church. We should spend additional time
+            talking with God and meditating on His Word, but most of us will only need around 15 to 20 minutes to just read this
+            amount.
           </p>
         </div>
         <ReadingPlan plan={plan} />
