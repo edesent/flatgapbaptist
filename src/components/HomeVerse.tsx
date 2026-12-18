@@ -29,14 +29,17 @@ export default function HomeVerse({ verses, planVerses = [] }: { verses: DailyVe
   }, []);
 
   const n = verses.length;
-  if (!n) return null;
+  if (!n && !planVerses.some(Boolean)) return null;
 
   if (day === null) {
     // Shown only for an instant before the page works out today's verse.
     return <p className="mt-8 font-sans text-ink-soft">Loading today’s verse…</p>;
   }
 
-  const v = verses[dailyIndex(day, n)];
+  const today = easternToday();
+  const planDay = planDayNumber(today.month, today.day);
+  const v = (planDay ? planVerses[planDay - 1] : null) ?? verses[dailyIndex(day, n)];
+  if (!v) return null;
 
   return (
     <div className="mx-auto mt-8 max-w-[40rem]">
