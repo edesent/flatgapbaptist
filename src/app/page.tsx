@@ -361,7 +361,7 @@ export default async function Home() {
         <div className="wrap py-16 text-center md:py-20">
           <p className="kicker">God’s Word</p>
           <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Verse of the day</h2>
-          <HomeVerse verses={verses} />
+          <HomeVerse verses={verses} planVerses={planVerses} />
           <noscript>
             <p className="mt-8 font-sans text-[1.1rem] leading-relaxed">
               Today’s verse needs JavaScript to appear. You can read it on our{" "}
