@@ -377,6 +377,22 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ---------- read the Bible in a year: today's chapters ---------- */}
+      {plan && (
+        <section className="border-t border-rule">
+          <div className="wrap py-16 text-center md:py-20">
+            <p className="kicker">Read the Bible in a year</p>
+            <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Today’s reading</h2>
+            <HomeReading plan={plan} />
+            <p className="mt-6 font-sans text-[1rem] font-semibold">
+              <a href="/reading-plan" className="link">
+                See the whole plan, with checkmarks →
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
+
       <SiteFooter />
     </>
   );
