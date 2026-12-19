@@ -359,7 +359,11 @@ export default async function Home() {
       {/* ---------- verse of the day: our own verse, the same one the "A verse to meditate on" page shows. No picture here; the picture is on that page. ---------- */}
       <section className="border-t border-rule bg-paper-deep">
         <div className="wrap py-16 text-center md:py-20">
-          <p className="kicker">God’s Word</p>
+          <p className="kicker">
+              <a href="/bible" className="hover:underline">
+                God’s Word
+              </a>
+            </p>
           <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Verse of the day</h2>
           <HomeVerse verses={verses} planVerses={planVerses} />
           <noscript>
