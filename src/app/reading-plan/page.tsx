@@ -19,7 +19,7 @@ export default async function ReadingPlanPage() {
       <SiteHeader />
       <section className="wrap pt-12 pb-16 md:pt-16 md:pb-24">
         <p className="kicker">
-          <a href="/bible" className="hover:text-ink">
+          <a href="/bible" className="hover:underline">
             God’s Word
           </a>
         </p>
