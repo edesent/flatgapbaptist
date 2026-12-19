@@ -5,21 +5,23 @@ import { useEffect, useState } from "react";
 import VerseText from "@/components/VerseText";
 import { naturePhotos } from "@/content/nature-photos";
 import { dailyIndex, easternDayLabel, easternDayNumber, type DailyVerse } from "@/lib/daily-pick";
+import { easternToday, planDayNumber } from "@/lib/plan-date";
 
 // The verse page imports this type from here.
 export type { DailyVerse } from "@/lib/daily-pick";
 
 /**
- * Shows one verse per day, changing at midnight Eastern time. The verses are
+ * Shows one verse per day, changing at midnight Eastern time. When the Bible-in-a-year plan has a
+ * verse for today, that verse (taken from today's reading) is shown. Otherwise the verses are
  * stepped through in a scattered (but fixed) order so neighboring days aren't
  * from the same part of the Bible, and the cycle repeats once all have been shown.
  * A nature photo shows below the verse, changing on the same day. The home page
  * picks its verse the same way, so the two pages always agree.
  */
-export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
+export default function VerseOfTheDay({ verses, planVerses = [] }: { verses: DailyVerse[]; planVerses?: (DailyVerse | null)[] }) {
   const [day, setDay] = useState<number | null>(null);
   const [label, setLabel] = useState("");
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const [photoSkip, setPhotoSkip] = useState(0); // how many photos have failed to load today; each failure moves on to the next one
 
   useEffect(() => {
     const tick = () => {
@@ -32,15 +34,22 @@ export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
   }, []);
 
   const n = verses.length;
-  if (!n) return null;
+  if (!n && !planVerses.some(Boolean)) return null;
 
   if (day === null) {
     // Shown only for an instant before the page works out today's verse.
     return <p className="mt-8 font-sans text-ink-soft">Loading today’s verse…</p>;
   }
 
-  const v = verses[dailyIndex(day, n)];
-  const photo = naturePhotos.length > 0 ? naturePhotos[dailyIndex(day, naturePhotos.length)] : null;
+  const today = easternToday();
+  const planDay = planDayNumber(today.month, today.day);
+  const v = (planDay ? planVerses[planDay - 1] : null) ?? verses[dailyIndex(day, n)];
+  if (!v) return null;
+  // If today's photo can't be loaded (the photo's own website may be down, or may refuse to share it), the next one in the list is tried, so there is almost always a picture.
+  const photo =
+    naturePhotos.length > 0 && photoSkip < naturePhotos.length
+      ? naturePhotos[(dailyIndex(day, naturePhotos.length) + photoSkip) % naturePhotos.length]
+      : null;
 
   return (
     <div className="mt-8 max-w-[40rem]">
@@ -54,15 +63,15 @@ export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
           Read this verse in our King James Bible →
         </Link>
       </p>
-      {photo && !photoFailed && (
+      {photo && (
         <figure className="mt-6">
-          {/* Shown whole, never cropped, as the photographers' licences expect. If the photo can't load, it is hidden. */}
+          {/* Shown whole, never cropped, as the photographers' licences expect. If this photo can't load, the next one is tried. */}
           <img
             key={photo.src}
             src={photo.src}
             alt={photo.alt}
             loading="lazy"
-            onError={() => setPhotoFailed(true)}
+            onError={() => setPhotoSkip((s) => s + 1)}
             className="h-auto w-full rounded-sm border border-rule"
           />
           <figcaption className="mt-2 font-sans text-[0.85rem] leading-snug text-ink-soft">

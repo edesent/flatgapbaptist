@@ -1,11 +1,15 @@
 import FlatGapMap from "@/components/FlatGapMap";
 import HomeVerse from "@/components/HomeVerse";
+import HomeReading from "@/components/HomeReading";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import Phone from "@/components/Phone";
 import PrayerModal from "@/components/PrayerModal";
 import Ridges from "@/components/Ridges";
 import { loadDailyVerses } from "@/lib/daily-verse";
+import { loadBible } from "@/lib/bible";
+import { loadPlanVerses } from "@/lib/plan-verses";
+import { buildPlan } from "@/lib/reading-plan";
 import { fmtDay, fmtTime, inSeason, nextSeasonStart, nextServices, nowInChurch, relativeDay, upcoming, type Entry } from "@/lib/schedule";
 import { church, events as allEvents, notice, pastor, routes, services } from "@/lib/site";
 
@@ -49,6 +53,9 @@ function whenOf(e: Entry) {
 export default async function Home() {
   // If the Bible text can't be loaded for any reason, the page still updates (service times, events): the verse is just left out until the next refresh.
   const verses = await loadDailyVerses().catch(() => []);
+  // Same idea for the Bible-in-a-year box: if the Bible text can't be loaded, the box is simply left out until the next refresh.
+  const plan = await loadBible().then(buildPlan).catch(() => null);
+  const planVerses = await loadPlanVerses().catch(() => []);
   const nextList = nextServices();
   const events = upcoming(12).filter((e) => e.kind === "event");
   const trunkOrTreat = allEvents.find((e) => e.title === "Trunk or Treat");
@@ -352,9 +359,13 @@ export default async function Home() {
       {/* ---------- verse of the day: our own verse, the same one the "A verse to meditate on" page shows. No picture here; the picture is on that page. ---------- */}
       <section className="border-t border-rule bg-paper-deep">
         <div className="wrap py-16 text-center md:py-20">
-          <p className="kicker">God’s Word</p>
+          <p className="kicker">
+              <a href="/bible" className="hover:underline">
+                God’s Word
+              </a>
+            </p>
           <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">Verse of the day</h2>
-          <HomeVerse verses={verses} />
+          <HomeVerse verses={verses} planVerses={planVerses} />
           <noscript>
             <p className="mt-8 font-sans text-[1.1rem] leading-relaxed">
               Today’s verse needs JavaScript to appear. You can read it on our{" "}
@@ -371,6 +382,30 @@ export default async function Home() {
           </p>
         </div>
       </section>
+
+      {/* ---------- read the Bible in a year: today's chapters ---------- */}
+      {plan && (
+        <section className="border-t border-rule">
+          <div className="wrap py-16 text-center md:py-20">
+            <p className="kicker">
+              <a href="/reading-plan" className="hover:text-brick">
+                Read the Bible in a year
+              </a>
+            </p>
+            <h2 className="mt-3 font-display text-[2.1rem] leading-tight md:text-[2.7rem]">
+              <a href="/reading-plan" className="hover:text-brick">
+                Today’s reading
+              </a>
+            </h2>
+            <HomeReading plan={plan} />
+            <p className="mt-6 font-sans text-[1rem] font-semibold">
+              <a href="/reading-plan" className="link">
+                See the whole plan, with checkmarks →
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
 
       <SiteFooter />
     </>
