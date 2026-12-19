@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { loadBible } from "@/lib/bible";
 import { MONTH_NAMES, daysInMonth, firstDayOfMonth } from "@/lib/plan-date";
-import { buildPlan, partLabel } from "@/lib/reading-plan";
+import { buildPlan, partLabel, type PlanDay } from "@/lib/reading-plan";
 
 export const metadata: Metadata = {
   title: "Print the Bible in a Year plan",
@@ -19,15 +19,66 @@ const SHEETS = [
   { title: "July to December", months: [7, 8, 9, 10, 11, 12] },
 ];
 
-/** A printable plan on two sheets of paper, a box to check beside each day. */
+/**
+ * On paper, each sheet is built to be folded in half: the fold falls exactly halfway down the paper,
+ * in a clear gap between the first row of three months and the second row. To make that exact, the
+ * printed sizes are fixed rather than left to the browser. US Letter paper, half-inch margins:
+ * the page's printable area is 10 inches tall, so the top half is exactly 5 inches (title and
+ * January-March, say), and the bottom half starts at the 5-inch line, which is the middle of the paper.
+ * Each month is a heading of 13pt plus 31 lines of 9.5pt, so a month is at most 307.5pt (4.27 inches).
+ * That leaves about 0.4 inch of clear paper on each side of the fold.
+ */
+const PRINT_CSS = `
+@page { size: letter; margin: 0.5in; }
+@media print {
+  header, footer, .no-print { display: none !important; }
+  .print-root { max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .sheet { margin: 0 !important; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  .half { box-sizing: border-box; overflow: hidden; margin: 0 !important; }
+  .half-top { height: 5in; }
+  .half-bottom { height: 4.95in; padding-top: 24pt; }
+  .sheet-title { height: 24pt; margin: 0 !important; overflow: hidden; }
+  .sheet-title h2 { font-size: 12pt !important; line-height: 14pt !important; margin: 0 !important; }
+  .sheet-title p { font-size: 8pt !important; line-height: 10pt !important; margin: 0 !important; }
+  .months { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; column-gap: 14pt !important; row-gap: 0 !important; margin: 0 !important; }
+  .month h3 { height: 13pt; margin: 0 !important; font-size: 10pt !important; line-height: 13pt !important; box-sizing: border-box; border-bottom: 1.5pt solid #000 !important; }
+  .month ul { margin: 0 !important; padding: 0 !important; }
+  .month li { display: flex !important; gap: 3pt !important; height: 9.5pt; box-sizing: border-box; margin: 0 !important; padding: 0 !important; font-size: 8pt !important; line-height: 9pt !important; white-space: nowrap; overflow: hidden; border-bottom: 0.4pt solid #bbb !important; }
+  .month li .num { width: 11pt !important; text-align: right; flex-shrink: 0; }
+}
+`;
+
+const labelOf = (d: PlanDay) => d.parts.map((p) => partLabel(p, d.parts.length > 1)).join(" · ");
+
+/** A printable plan on two sheets of paper, a box to check beside each day. Each sheet folds in half between its two rows of months. */
 export default async function ReadingPlanPrintPage() {
   const plan = buildPlan(await loadBible());
+
+  const monthBlock = (month: number) => {
+    const first = firstDayOfMonth(month);
+    const count = daysInMonth(month);
+    return (
+      <div key={month} className="month">
+        <h3 className="border-b-2 border-ink font-display text-[1.3rem]">{MONTH_NAMES[month - 1]}</h3>
+        <ul className="font-sans text-[1rem] leading-snug">
+          {plan.slice(first - 1, first - 1 + count).map((d, k) => (
+            <li key={d.day} className="flex gap-2 border-b border-rule py-1">
+              <span aria-hidden="true">☐</span>
+              <span className="num w-6 shrink-0 text-right font-bold">{k + 1}</span>
+              <span>{labelOf(d)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+
   return (
     <>
-      {/* On paper: leave off the site's top and bottom bars and the buttons, use small margins, and start the second sheet on a new page. */}
-      <style>{`@page { size: letter; margin: 0.5in; } @media print { header, footer, .no-print { display: none !important; } .sheet { break-after: page; } .sheet:last-child { break-after: auto; } }`}</style>
+      <style>{PRINT_CSS}</style>
       <SiteHeader />
-      <section className="wrap pt-10 pb-14 print:max-w-none print:p-0">
+      <section className="wrap print-root pt-10 pb-14">
         <div className="no-print">
           <p className="kicker">God’s Word</p>
           <h1 className="mt-3 font-display text-[2.2rem] leading-tight md:text-[3rem]">Print the plan</h1>
@@ -40,37 +91,28 @@ export default async function ReadingPlanPrintPage() {
             </a>{" "}
             instead.
           </p>
+          <p className="mt-4 max-w-[40rem] text-[1.1rem] leading-relaxed">
+            <strong>To fold each sheet in half:</strong> print on letter-size paper (8½ by 11 inches) at 100%, which your printer may call
+            “Actual size”, and not “Fit to page”. The fold goes straight across the middle, in the gap between the top three months and
+            the bottom three.
+          </p>
           <p className="mt-6">
             <PrintButton />
           </p>
         </div>
 
         {SHEETS.map((sheet) => (
-          <div key={sheet.title} className="sheet mt-12 print:mt-0">
-            <h2 className="font-display text-[1.8rem] leading-tight print:text-[15pt]">Flat Gap Baptist Church: Read the Bible in a Year</h2>
-            <p className="mt-1 font-sans text-[0.95rem] text-ink-soft print:mt-0 print:text-[9pt]">
-              King James Bible, Genesis to Revelation. {sheet.title}.
-            </p>
-            {/* Months fill each row from left to right: January, February, March, then April, May, June. */}
-            <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 print:mt-2 print:grid-cols-3 print:gap-x-4 print:gap-y-3">
-              {sheet.months.map((month) => {
-                const first = firstDayOfMonth(month);
-                const count = daysInMonth(month);
-                return (
-                  <div key={month} className="break-inside-avoid">
-                    <h3 className="border-b-2 border-ink font-display text-[1.3rem] print:text-[10pt]">{MONTH_NAMES[month - 1]}</h3>
-                    <ul className="font-sans text-[1rem] leading-snug print:text-[8pt] print:leading-[1.15]">
-                      {plan.slice(first - 1, first - 1 + count).map((d, k) => (
-                        <li key={d.day} className="flex gap-2 border-b border-rule py-1 print:gap-1 print:py-0">
-                          <span aria-hidden="true">☐</span>
-                          <span className="w-6 shrink-0 text-right font-bold print:w-4">{k + 1}</span>
-                          <span>{d.parts.map((p) => partLabel(p, d.parts.length > 1)).join(" · ")}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
+          <div key={sheet.title} className="sheet mt-12">
+            <div className="half half-top">
+              <div className="sheet-title">
+                <h2 className="font-display text-[1.8rem] leading-tight">Flat Gap Baptist Church: Read the Bible in a Year</h2>
+                <p className="mt-1 font-sans text-[0.95rem] text-ink-soft">King James Bible, Genesis to Revelation. {sheet.title}.</p>
+              </div>
+              {/* Months fill each row from left to right: January, February, March, then April, May, June. */}
+              <div className="months mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">{sheet.months.slice(0, 3).map(monthBlock)}</div>
+            </div>
+            <div className="half half-bottom">
+              <div className="months mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">{sheet.months.slice(3, 6).map(monthBlock)}</div>
             </div>
           </div>
         ))}
