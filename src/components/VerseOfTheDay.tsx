@@ -40,11 +40,7 @@ export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
   }
 
   const v = verses[dailyIndex(day, n)];
-  // If today's photo can't be loaded (the photo's own website may be down, or may refuse to share it), the next one in the list is tried, so there is almost always a picture.
-  const photo =
-    naturePhotos.length > 0 && photoSkip < naturePhotos.length
-      ? naturePhotos[(dailyIndex(day, naturePhotos.length) + photoSkip) % naturePhotos.length]
-      : null;
+  const photo = naturePhotos.length > 0 ? naturePhotos[dailyIndex(day, naturePhotos.length)] : null;
 
   return (
     <div className="mt-8 max-w-[40rem]">
