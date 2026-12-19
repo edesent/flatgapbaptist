@@ -84,12 +84,13 @@ export default async function ReadingPlanPrintPage() {
           <h1 className="mt-3 font-display text-[2.2rem] leading-tight md:text-[3rem]">Print the plan</h1>
           <p className="mt-4 max-w-[40rem] text-[1.1rem] leading-relaxed">
             This prints on two sheets of paper, in order: <strong>January through June</strong> on the first sheet and{" "}
-            <strong>July through December</strong> on the second. Each day has a box to check off. If you would rather keep your place
-            on the screen, use the{" "}
+            <strong>July through December</strong> on the second. (This also works nicely for the front and back of one sheet.) Each
+            day has a box to check off. If you would rather keep your place on the screen, use the{" "}
             <a href="/reading-plan" className="link">
               plan page
             </a>{" "}
-            instead.
+            instead. Keeping a folded sheet in your personal Bible will help you track the daily readings without having to always use
+            your device.
           </p>
           <p className="mt-4 max-w-[40rem] text-[1.1rem] leading-relaxed">
             <strong>To fold each sheet in half:</strong> print on letter-size paper (8½ by 11 inches) at 100%, which your printer may call
