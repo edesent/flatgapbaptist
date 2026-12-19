@@ -18,7 +18,11 @@ export default async function ReadingPlanPage() {
     <>
       <SiteHeader />
       <section className="wrap pt-12 pb-16 md:pt-16 md:pb-24">
-        <p className="kicker">God’s Word</p>
+        <p className="kicker">
+          <a href="/bible" className="hover:text-ink">
+            God’s Word
+          </a>
+        </p>
         <h1 className="mt-3 font-display text-[2.6rem] leading-[1.02] md:text-[4rem]">Read the Bible in a Year</h1>
         <div className="mt-6 max-w-[40rem] space-y-4 text-[1.15rem] leading-relaxed">
           <p>
