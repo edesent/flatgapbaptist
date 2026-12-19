@@ -19,7 +19,7 @@ export type { DailyVerse } from "@/lib/daily-pick";
 export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
   const [day, setDay] = useState<number | null>(null);
   const [label, setLabel] = useState("");
-  const [photoSkip, setPhotoSkip] = useState(0); // how many photos have failed to load today; each failure moves on to the next one
+  const [photoFailed, setPhotoFailed] = useState(false);
 
   useEffect(() => {
     const tick = () => {
