@@ -54,15 +54,15 @@ export default function VerseOfTheDay({ verses }: { verses: DailyVerse[] }) {
           Read this verse in our King James Bible →
         </Link>
       </p>
-      {photo && (
+      {photo && !photoFailed && (
         <figure className="mt-6">
-          {/* Shown whole, never cropped, as the photographers' licences expect. If this photo can't load, the next one is tried. */}
+          {/* Shown whole, never cropped, as the photographers' licences expect. If the photo can't load, it is hidden. */}
           <img
             key={photo.src}
             src={photo.src}
             alt={photo.alt}
             loading="lazy"
-            onError={() => setPhotoSkip((s) => s + 1)}
+            onError={() => setPhotoFailed(true)}
             className="h-auto w-full rounded-sm border border-rule"
           />
           <figcaption className="mt-2 font-sans text-[0.85rem] leading-snug text-ink-soft">
