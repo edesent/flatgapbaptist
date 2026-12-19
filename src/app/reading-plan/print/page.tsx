@@ -80,7 +80,11 @@ export default async function ReadingPlanPrintPage() {
       <SiteHeader />
       <section className="wrap print-root pt-10 pb-14">
         <div className="no-print">
-          <p className="kicker">God’s Word</p>
+          <p className="kicker">
+            <a href="/bible" className="hover:underline">
+              God’s Word
+            </a>
+          </p>
           <h1 className="mt-3 font-display text-[2.2rem] leading-tight md:text-[3rem]">Print the plan</h1>
           <p className="mt-4 max-w-[40rem] text-[1.1rem] leading-relaxed">
             This prints on two sheets of paper, in order: <strong>January through June</strong> on the first sheet and{" "}
