@@ -21,7 +21,11 @@ export default async function VersePage() {
     <>
       <SiteHeader />
       <section className="wrap pt-12 pb-16 md:pt-16 md:pb-24">
-        <p className="kicker">God’s Word</p>
+        <p className="kicker">
+            <a href="/bible" className="hover:underline">
+              God’s Word
+            </a>
+          </p>
         <h1 className="mt-3 font-display text-[2.6rem] leading-[1.02] md:text-[4rem]">A verse to meditate on</h1>
         <p className="mt-6 max-w-[40rem] text-[1.1rem] leading-relaxed">
           A new verse each day. Read it slowly, and think about it through the day.
