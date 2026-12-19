@@ -104,4 +104,39 @@ export const planVerseList: string[] = [
   "1 Samuel 3:10", // Mar 29: 1 Samuel 1-3
   "1 Samuel 5:4", // Mar 30: 1 Samuel 4-6
   "1 Samuel 7:10", // Mar 31: 1 Samuel 7-9
+
+  // April through November are still to come; those days show a verse from the older general list.
+
+  // ---------- December ----------
+  "2 Corinthians 4:16", // Dec 1: 2 Corinthians 1-4
+  "2 Corinthians 5:17", // Dec 2: 2 Corinthians 5-9
+  "2 Corinthians 12:9", // Dec 3: 2 Corinthians 10-13
+  "Galatians 2:20", // Dec 4: Galatians 1-3
+  "Galatians 5:22-23", // Dec 5: Galatians 4-6
+  "Ephesians 2:8-9", // Dec 6: Ephesians 1-3
+  "Ephesians 4:32", // Dec 7: Ephesians 4-6
+  "Philippians 4:6-7", // Dec 8: Philippians 1-4
+  "Colossians 3:17", // Dec 9: Colossians 1-4
+  "1 Thessalonians 5:16-18", // Dec 10: 1 Thessalonians 1-5
+  "2 Thessalonians 2:3", // Dec 11: 2 Thessalonians 1-3
+  "1 Timothy 1:15", // Dec 12: 1 Timothy 1-6
+  "2 Timothy 3:16-17", // Dec 13: 2 Timothy 1-4
+  "Titus 2:13-14", // Dec 14: Titus 1-3
+  "Philemon 1:21", // Dec 15: Philemon
+  "Hebrews 4:16", // Dec 16: Hebrews 1-6
+  "Hebrews 10:24-25", // Dec 17: Hebrews 7-10
+  "Hebrews 11:1", // Dec 18: Hebrews 11-13
+  "James 1:22", // Dec 19: James 1-5
+  "1 Peter 2:9-10", // Dec 20: 1 Peter 1-2
+  "1 Peter 5:7", // Dec 21: 1 Peter 3-5
+  "2 Peter 3:9", // Dec 22: 2 Peter 1-3
+  "1 John 1:9", // Dec 23: 1 John 1-3
+  "1 John 4:9-10", // Dec 24: 1 John 4-5
+  "2 John 1:7", // Dec 25: 2 John, 3 John, Jude
+  "Revelation 3:20", // Dec 26: Revelation 1-3
+  "Revelation 5:12", // Dec 27: Revelation 4-8
+  "Revelation 11:15", // Dec 28: Revelation 9-12
+  "Revelation 14:12", // Dec 29: Revelation 13-16
+  "Revelation 19:6", // Dec 30: Revelation 17-19
+  "Revelation 22:20-21", // Dec 31: Revelation 20-22
 ];
