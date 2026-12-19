@@ -71,4 +71,37 @@ export const planVerseList: string[] = [
   "Deuteronomy 2:7", // Feb 26: Deuteronomy 1-2
   "Deuteronomy 4:29", // Feb 27: Deuteronomy 3-4
   "Deuteronomy 6:4-5", // Feb 28: Deuteronomy 5-7
+
+  // ---------- March ----------
+  "Deuteronomy 8:3", // Mar 1: Deuteronomy 8-10
+  "Deuteronomy 11:1", // Mar 2: Deuteronomy 11-13
+  "Deuteronomy 15:11", // Mar 3: Deuteronomy 14-16
+  "Deuteronomy 18:9", // Mar 4: Deuteronomy 17-20
+  "Deuteronomy 23:5", // Mar 5: Deuteronomy 21-23
+  "Deuteronomy 26:11", // Mar 6: Deuteronomy 24-27
+  "Deuteronomy 28:2", // Mar 7: Deuteronomy 28
+  "Deuteronomy 31:6", // Mar 8: Deuteronomy 29-31
+  "Deuteronomy 32:4", // Mar 9: Deuteronomy 32-34
+  "Joshua 1:9", // Mar 10: Joshua 1-3
+  "Joshua 6:16", // Mar 11: Joshua 4-6
+  "Joshua 8:1", // Mar 12: Joshua 7-8
+  "Joshua 10:25", // Mar 13: Joshua 9-10
+  "Joshua 11:23", // Mar 14: Joshua 11-14
+  "Joshua 18:3", // Mar 15: Joshua 15-18
+  "Joshua 21:45", // Mar 16: Joshua 19-21
+  "Joshua 24:15", // Mar 17: Joshua 22-24
+  "Judges 2:10", // Mar 18: Judges 1-2
+  "Judges 5:31", // Mar 19: Judges 3-5
+  "Judges 6:12", // Mar 20: Judges 6-7
+  "Judges 8:23", // Mar 21: Judges 8-9
+  "Judges 10:15", // Mar 22: Judges 10-11
+  "Judges 13:5", // Mar 23: Judges 12-14
+  "Judges 16:28", // Mar 24: Judges 15-17
+  "Judges 19:30", // Mar 25: Judges 18-19
+  "Judges 21:25", // Mar 26: Judges 20-21
+  "Ruth 1:16-17", // Mar 27: Ruth 1-2
+  "Ruth 4:14", // Mar 28: Ruth 3-4
+  "1 Samuel 3:10", // Mar 29: 1 Samuel 1-3
+  "1 Samuel 5:4", // Mar 30: 1 Samuel 4-6
+  "1 Samuel 7:10", // Mar 31: 1 Samuel 7-9
 ];
