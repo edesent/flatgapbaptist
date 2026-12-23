@@ -220,6 +220,16 @@ export const albums: Album[] = [
       [12, 33, 48],
     ),
   },
+  {
+    slug: "christmas-fellowship-2026",
+    title: "Christmas Fellowship 12/20/26",
+    description: "Christmas fellowship at Flat Gap Baptist Church, December 20, 2026.",
+    // The photos are in the same folder as the Advent photos, in the order Pastor Eric chose them; the first is the album's cover.
+    photos: CHRISTMAS_FELLOWSHIP_FILES.map((f) => ({
+      file: `christmas-season-2026/${f}`,
+      alt: "Christmas Fellowship 12/20/26",
+    })),
+  },
 ];
 
 /** Only albums that have photos are shown. */
