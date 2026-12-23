@@ -234,3 +234,40 @@ export const albums: Album[] = [
 
 /** Only albums that have photos are shown. */
 export const shownAlbums: Album[] = albums.filter((a) => a.photos.length > 0);
+
+/**
+ * An overall album that holds other albums. On the gallery page it shows as one album, and opening it
+ * shows the albums inside it. The albums inside still have their own pages, with the same web
+ * addresses as before (the blog article about the Advent service links to one of them).
+ */
+export type AlbumGroup = { slug: string; title: string; description: string; albums: string[] };
+
+export const albumGroups: AlbumGroup[] = [
+  {
+    slug: "christmas-2026",
+    title: "Christmas Season 2026",
+    description: "The Christmas season at Flat Gap Baptist Church, 2026.",
+    albums: ["christmas-season-2026", "christmas-fellowship-2026"],
+  },
+];
+
+/** What the gallery page lists: each album that stands alone, and each overall album once, where its first album would have been. */
+export type GalleryEntry = { kind: "album"; album: Album } | { kind: "group"; group: AlbumGroup; albums: Album[] };
+
+export const galleryEntries: GalleryEntry[] = (() => {
+  const out: GalleryEntry[] = [];
+  const done = new Set<string>();
+  for (const a of shownAlbums) {
+    const group = albumGroups.find((g) => g.albums.includes(a.slug));
+    if (!group) {
+      out.push({ kind: "album", album: a });
+    } else if (!done.has(group.slug)) {
+      done.add(group.slug);
+      out.push({ kind: "group", group, albums: group.albums.map((s) => shownAlbums.find((x) => x.slug === s)).filter((x): x is Album => Boolean(x)) });
+    }
+  }
+  return out;
+})();
+
+/** The overall album that holds this album, if there is one. */
+export const groupOf = (albumSlug: string): AlbumGroup | undefined => albumGroups.find((g) => g.albums.includes(albumSlug));
