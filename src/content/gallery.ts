@@ -193,9 +193,10 @@ export const albums: Album[] = [
     ], 5), 30), 17, 23),
   },
   {
+    // This album keeps its original web address (christmas-season-2026) because the blog article about the Advent service links to it.
     slug: "christmas-season-2026",
-    title: "Christmas Season 2026",
-    description: "The Christmas season at Flat Gap Baptist Church, 2026.",
+    title: "Christmas Advent Service 11/29/26",
+    description: "The Christmas Advent Service at Flat Gap Baptist Church, November 29, 2026.",
     photos: arrange(
       moveAfter(
         arrange(
