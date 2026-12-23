@@ -118,6 +118,43 @@ const CHRISTMAS_FILES = [
   "christmas-ad-vent-2026-4.jpg",
 ];
 
+// Pastor Eric uploaded these on December 20, 2026 (Christmas Fellowship), in the order he chose them. They go at the end of the album.
+const CHRISTMAS_FELLOWSHIP_FILES = [
+  "christmasfellowship20.jpg",
+  "christmasfellowship10.jpg",
+  "christmasfellowship11.jpg",
+  "christmasfellowship19.jpg",
+  "christmasfellowship18.jpg",
+  "christmasfellowship17.jpg",
+  "christmasfellowship16.jpg",
+  "christmasfellowship15.jpg",
+  "christmasfellowship13.jpg",
+  "christmasfellowship12.jpg",
+  "christmasfellowship14.jpg",
+  "christmasfellowhip11.jpg",
+  "christmasfellowship26.png",
+  "christmasfellowship25.png",
+  "christmasfellowship23.png",
+  "christmasfellowship8.jpg",
+  "christmasfellowship4.jpg",
+  "christmasfellowship3.jpg",
+  "christmasfellowship2.jpg",
+  "christmasfellowship1.jpg",
+  "christmasfellowship5.jpg",
+  "christmasfellowship6.jpg",
+  "christmasfellowship7.jpg",
+  "christmasfellowship21.png",
+  "christmasfellowship23-2.png",
+  "christmasfellowship35.png",
+  "christmasfellowship34.png",
+  "christmasfellowship33.png",
+  "christmasfellowship32.png",
+  "christmasfellowship31.png",
+  "christmasfellowship30.png",
+  "christmasfellowship29.png",
+  "christmasfellowship28.png",
+];
+
 export const albums: Album[] = [
   {
     slug: "trunk-or-treat-2026",
