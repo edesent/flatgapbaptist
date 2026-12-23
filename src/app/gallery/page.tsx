@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import AlbumCard from "@/components/AlbumCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import ComeSunday from "@/components/ComeSunday";
-import { shownAlbums } from "@/content/gallery";
+import { galleryEntries } from "@/content/gallery";
 import { church } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,28 +26,30 @@ export default function GalleryPage() {
       </section>
       <section className="wrap pb-16 md:pb-24">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {shownAlbums.map((a) => (
-            <Link
-              key={a.slug}
-              href={`/gallery/${a.slug}`}
-              className="group block overflow-hidden rounded-sm border border-rule bg-paper-deep"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={`/gallery/${a.photos[0].file}`}
-                  alt={`Cover photo for the album ${a.title}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          {galleryEntries.map((e) => {
+            if (e.kind === "album") {
+              const a = e.album;
+              return (
+                <AlbumCard
+                  key={a.slug}
+                  href={`/gallery/${a.slug}`}
+                  cover={a.photos[0].file}
+                  title={a.title}
+                  subtitle={`${a.photos.length} ${a.photos.length === 1 ? "photo" : "photos"}`}
                 />
-              </div>
-              <div className="p-4">
-                <h2 className="font-display text-[1.4rem] leading-tight">{a.title}</h2>
-                <p className="mt-1 font-sans text-[0.95rem] text-ink-soft">
-                  {a.photos.length} {a.photos.length === 1 ? "photo" : "photos"}
-                </p>
-              </div>
-            </Link>
-          ))}
+              );
+            }
+            const total = e.albums.reduce((sum, a) => sum + a.photos.length, 0);
+            return (
+              <AlbumCard
+                key={e.group.slug}
+                href={`/gallery/${e.group.slug}`}
+                cover={e.albums[0].photos[0].file}
+                title={e.group.title}
+                subtitle={`${e.albums.length} albums · ${total} photos`}
+              />
+            );
+          })}
         </div>
         <ComeSunday />
       </section>
