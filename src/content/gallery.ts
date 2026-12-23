@@ -200,10 +200,16 @@ export const albums: Album[] = [
       moveAfter(
         arrange(
           coverFirst(
-            CHRISTMAS_FILES.map((f) => ({
-              file: `christmas-season-2026/${f}`,
-              alt: "Christmas Advent Service 2026",
-            })),
+            [
+              ...CHRISTMAS_FILES.map((f) => ({
+                file: `christmas-season-2026/${f}`,
+                alt: "Christmas Advent Service 2026",
+              })),
+              ...CHRISTMAS_FELLOWSHIP_FILES.map((f) => ({
+                file: `christmas-season-2026/${f}`,
+                alt: "Christmas Fellowship 12/20/26",
+              })),
+            ],
             20,
           ),
           [48, 12, 16, 47, 49, 46, 17, 45, 44, 43, 11, 10, 39, 41, 36, 38, 37],
