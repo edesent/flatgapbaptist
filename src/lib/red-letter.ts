@@ -277,6 +277,30 @@ RED["matthew/28/18"] = { words: "All power is given unto me in heaven and in ear
 RED["matthew/28/19"] = "all";
 RED["matthew/28/20"] = { words: "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world." };
 
+// John 1.
+RED["john/1/38"] = { words: "What seek ye?" };
+RED["john/1/39"] = { words: "Come and see." };
+RED["john/1/42"] = { words: "Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone." };
+RED["john/1/43"] = { words: "Follow me." };
+RED["john/1/47"] = { words: "Behold an Israelite indeed, in whom is no guile!" };
+RED["john/1/48"] = { words: "Before that Philip called thee, when thou wast under the fig tree, I saw thee." };
+RED["john/1/50"] = { words: "Because I said unto thee, I saw thee under the fig tree, believest thou? thou shalt see greater things than these." };
+RED["john/1/51"] = { words: "Verily, verily, I say unto you, Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man." };
+
+// John 2.
+RED["john/2/4"] = { words: "Woman, what have I to do with thee? mine hour is not yet come." };
+RED["john/2/7"] = { words: "Fill the waterpots with water." };
+RED["john/2/8"] = { words: "Draw out now, and bear unto the governor of the feast." };
+RED["john/2/16"] = { words: "Take these things hence; make not my Father's house an house of merchandise." };
+RED["john/2/19"] = { words: "Destroy this temple, and in three days I will raise it up." };
+
+// John 3. Pastor Eric decided verses 11 through 21 are all red (including the verses 16 to 21 he had been checking).
+RED["john/3/3"] = { words: "Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God." };
+RED["john/3/5"] = { words: "Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God." };
+for (let v = 6; v <= 8; v++) RED[`john/3/${v}`] = "all";
+RED["john/3/10"] = { words: "Art thou a master of Israel, and knowest not these things?" };
+for (let v = 11; v <= 21; v++) RED[`john/3/${v}`] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
