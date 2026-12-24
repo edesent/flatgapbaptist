@@ -137,7 +137,7 @@ export const planVerseList: string[] = [
   "2 Kings 2:9", // Apr 29: 2 Kings 1-3
   "2 Kings 5:13", // Apr 30: 2 Kings 4-5
 
-  // April through November are still to come; those days show a verse from the older general list.
+  // May through November are still to come; those days show a verse from the older general list.
 
   // ---------- December ----------
   "2 Corinthians 4:16", // Dec 1: 2 Corinthians 1-4
