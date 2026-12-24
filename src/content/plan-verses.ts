@@ -105,6 +105,38 @@ export const planVerseList: string[] = [
   "1 Samuel 5:4", // Mar 30: 1 Samuel 4-6
   "1 Samuel 7:10", // Mar 31: 1 Samuel 7-9
 
+  // ---------- April ----------
+  "1 Samuel 12:24", // Apr 1: 1 Samuel 10-12
+  "1 Samuel 13:13", // Apr 2: 1 Samuel 13-14
+  "1 Samuel 16:7", // Apr 3: 1 Samuel 15-16
+  "1 Samuel 17:47", // Apr 4: 1 Samuel 17-18
+  "1 Samuel 20:42", // Apr 5: 1 Samuel 19-21
+  "1 Samuel 23:16", // Apr 6: 1 Samuel 22-24
+  "1 Samuel 26:23", // Apr 7: 1 Samuel 25-27
+  "1 Samuel 30:6", // Apr 8: 1 Samuel 28-31
+  "2 Samuel 1:27", // Apr 9: 2 Samuel 1-2
+  "2 Samuel 5:10", // Apr 10: 2 Samuel 3-5
+  "2 Samuel 7:22", // Apr 11: 2 Samuel 6-9
+  "2 Samuel 12:13", // Apr 12: 2 Samuel 10-12
+  "2 Samuel 13:21", // Apr 13: 2 Samuel 13-14
+  "2 Samuel 16:12", // Apr 14: 2 Samuel 15-17
+  "2 Samuel 18:33", // Apr 15: 2 Samuel 18-19
+  "2 Samuel 22:2-3", // Apr 16: 2 Samuel 20-22
+  "2 Samuel 23:2", // Apr 17: 2 Samuel 23-24
+  "1 Kings 2:2-3", // Apr 18: 1 Kings 1-2
+  "1 Kings 3:9", // Apr 19: 1 Kings 3-5
+  "1 Kings 6:12-13", // Apr 20: 1 Kings 6-7
+  "1 Kings 8:23", // Apr 21: 1 Kings 8
+  "1 Kings 9:3", // Apr 22: 1 Kings 9-10
+  "1 Kings 11:38", // Apr 23: 1 Kings 11-12
+  "1 Kings 13:6", // Apr 24: 1 Kings 13-14
+  "1 Kings 15:11-12", // Apr 25: 1 Kings 15-16
+  "1 Kings 18:21", // Apr 26: 1 Kings 17-18
+  "1 Kings 19:18", // Apr 27: 1 Kings 19-20
+  "1 Kings 22:14", // Apr 28: 1 Kings 21-22
+  "2 Kings 2:9", // Apr 29: 2 Kings 1-3
+  "2 Kings 5:13", // Apr 30: 2 Kings 4-5
+
   // April through November are still to come; those days show a verse from the older general list.
 
   // ---------- December ----------
