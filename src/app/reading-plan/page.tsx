@@ -31,7 +31,8 @@ export default async function ReadingPlanPage() {
           </p>
           <p>
             Everyone reads the same chapters on the same day, so we can read together as a church. Most of us will only need around
-            15 to 20 minutes every day to read this amount. We should also spend additional time talking with God and meditating on
+            15 to 20 minutes every day to read this amount.
+            <DayNote /> We should also spend additional time talking with God and meditating on
             His Word as often as possible. God is pleased when we put Him first!
           </p>
         </div>
