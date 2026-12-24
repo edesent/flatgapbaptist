@@ -7,6 +7,7 @@ import RedLetterToggle from "@/components/RedLetterToggle";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
+import { planDayNotes } from "@/content/plan-notes";
 import { chapterName, loadBible } from "@/lib/bible";
 import { dayKey, dayLabel } from "@/lib/plan-date";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
