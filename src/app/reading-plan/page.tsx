@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import DayNote from "@/components/DayNote";
 import ReadingPlan from "@/components/ReadingPlan";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
