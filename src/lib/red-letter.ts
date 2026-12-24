@@ -165,6 +165,118 @@ for (let v = 4; v <= 20; v++) RED[`matthew/18/${v}`] = "all";
 RED["matthew/18/22"] = { words: "I say not unto thee, Until seven times: but, Until seventy times seven." };
 for (let v = 23; v <= 35; v++) RED[`matthew/18/${v}`] = "all";
 
+// Matthew 19.
+RED["matthew/19/4"] = { words: "Have ye not read, that he which made them at the beginning made them male and female," };
+for (let v = 5; v <= 6; v++) RED[`matthew/19/${v}`] = "all";
+RED["matthew/19/8"] = { words: "Moses because of the hardness of your hearts suffered you to put away your wives: but from the beginning it was not so." };
+RED["matthew/19/9"] = "all";
+RED["matthew/19/11"] = { words: "All men cannot receive this saying, save they to whom it is given." };
+RED["matthew/19/12"] = "all";
+RED["matthew/19/14"] = { words: "Suffer little children, and forbid them not, to come unto me: for of such is the kingdom of heaven." };
+RED["matthew/19/17"] = { words: "Why callest thou me good? there is none good but one, that is, God: but if thou wilt enter into life, keep the commandments." };
+RED["matthew/19/18"] = { words: "Thou shalt do no murder, Thou shalt not commit adultery, Thou shalt not steal, Thou shalt not bear false witness," };
+RED["matthew/19/19"] = "all";
+RED["matthew/19/21"] = { words: "If thou wilt be perfect, go and sell that thou hast, and give to the poor, and thou shalt have treasure in heaven: and come and follow me." };
+RED["matthew/19/23"] = { words: "Verily I say unto you, That a rich man shall hardly enter into the kingdom of heaven." };
+RED["matthew/19/24"] = "all";
+RED["matthew/19/26"] = { words: "With men this is impossible; but with God all things are possible." };
+RED["matthew/19/28"] = { words: "Verily I say unto you, That ye which have followed me, in the regeneration when the Son of man shall sit in the throne of his glory, ye also shall sit upon twelve thrones, judging the twelve tribes of Israel." };
+for (let v = 29; v <= 30; v++) RED[`matthew/19/${v}`] = "all";
+
+// Matthew 20.
+for (let v = 1; v <= 16; v++) RED[`matthew/20/${v}`] = "all";
+for (let v = 18; v <= 19; v++) RED[`matthew/20/${v}`] = "all";
+RED["matthew/20/21"] = { words: "What wilt thou?" };
+RED["matthew/20/22"] = { words: "Ye know not what ye ask. Are ye able to drink of the cup that I shall drink of, and to be baptized with the baptism that I am baptized with?" };
+RED["matthew/20/23"] = { words: "Ye shall drink indeed of my cup, and be baptized with the baptism that I am baptized with: but to sit on my right hand, and on my left, is not mine to give, but it shall be given to them for whom it is prepared of my Father." };
+RED["matthew/20/25"] = { words: "Ye know that the princes of the Gentiles exercise dominion over them, and they that are great exercise authority upon them." };
+for (let v = 26; v <= 28; v++) RED[`matthew/20/${v}`] = "all";
+RED["matthew/20/32"] = { words: "What will ye that I shall do unto you?" };
+
+// Matthew 21. Verse 31 has two red parts; the narrator's "They say unto him, The first. Jesus saith unto them," between them stays black.
+RED["matthew/21/2"] = { words: "Go into the village over against you, and straightway ye shall find an ass tied, and a colt with her: loose them, and bring them unto me." };
+RED["matthew/21/3"] = "all";
+RED["matthew/21/13"] = { words: "It is written, My house shall be called the house of prayer; but ye have made it a den of thieves." };
+RED["matthew/21/16"] = { words: "Yea; have ye never read, Out of the mouth of babes and sucklings thou hast perfected praise?" };
+RED["matthew/21/19"] = { words: "Let no fruit grow on thee henceforward for ever." };
+RED["matthew/21/21"] = { words: "Verily I say unto you, If ye have faith, and doubt not, ye shall not only do this which is done to the fig tree, but also if ye shall say unto this mountain, Be thou removed, and be thou cast into the sea; it shall be done." };
+RED["matthew/21/22"] = "all";
+RED["matthew/21/24"] = { words: "I also will ask you one thing, which if ye tell me, I in like wise will tell you by what authority I do these things." };
+RED["matthew/21/25"] = { words: "The baptism of John, whence was it? from heaven, or of men?" };
+RED["matthew/21/27"] = { words: "Neither tell I you by what authority I do these things." };
+for (let v = 28; v <= 30; v++) RED[`matthew/21/${v}`] = "all";
+RED["matthew/21/31"] = { parts: ["Whether of them twain did the will of his father?", "Verily I say unto you, That the publicans and the harlots go into the kingdom of God before you."] };
+for (let v = 32; v <= 40; v++) RED[`matthew/21/${v}`] = "all";
+RED["matthew/21/42"] = { words: "Did ye never read in the scriptures, The stone which the builders rejected, the same is become the head of the corner: this is the Lord's doing, and it is marvellous in our eyes?" };
+for (let v = 43; v <= 44; v++) RED[`matthew/21/${v}`] = "all";
+
+// Matthew 22.
+for (let v = 2; v <= 14; v++) RED[`matthew/22/${v}`] = "all";
+RED["matthew/22/18"] = { words: "Why tempt ye me, ye hypocrites?" };
+RED["matthew/22/19"] = { words: "Shew me the tribute money." };
+RED["matthew/22/20"] = { words: "Whose is this image and superscription?" };
+RED["matthew/22/21"] = { words: "Render therefore unto Cæsar the things which are Cæsar's; and unto God the things that are God's." };
+RED["matthew/22/29"] = { words: "Ye do err, not knowing the scriptures, nor the power of God." };
+for (let v = 30; v <= 32; v++) RED[`matthew/22/${v}`] = "all";
+RED["matthew/22/37"] = { words: "Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind." };
+for (let v = 38; v <= 40; v++) RED[`matthew/22/${v}`] = "all";
+RED["matthew/22/42"] = { words: "What think ye of Christ? whose son is he?" };
+RED["matthew/22/43"] = { words: "How then doth David in spirit call him Lord, saying," };
+for (let v = 44; v <= 45; v++) RED[`matthew/22/${v}`] = "all";
+
+// Matthew 23.
+RED["matthew/23/2"] = { words: "The scribes and the Pharisees sit in Moses' seat:" };
+for (let v = 3; v <= 39; v++) RED[`matthew/23/${v}`] = "all";
+
+// Matthew 24.
+RED["matthew/24/2"] = { words: "See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down." };
+RED["matthew/24/4"] = { words: "Take heed that no man deceive you." };
+for (let v = 5; v <= 51; v++) RED[`matthew/24/${v}`] = "all";
+
+// Matthew 25. The whole chapter.
+for (let v = 1; v <= 46; v++) RED[`matthew/25/${v}`] = "all";
+
+// Matthew 26.
+RED["matthew/26/2"] = "all";
+RED["matthew/26/10"] = { words: "Why trouble ye the woman? for she hath wrought a good work upon me." };
+for (let v = 11; v <= 13; v++) RED[`matthew/26/${v}`] = "all";
+RED["matthew/26/18"] = { words: "Go into the city to such a man, and say unto him, The Master saith, My time is at hand; I will keep the passover at thy house with my disciples." };
+RED["matthew/26/21"] = { words: "Verily I say unto you, that one of you shall betray me." };
+RED["matthew/26/23"] = { words: "He that dippeth his hand with me in the dish, the same shall betray me." };
+RED["matthew/26/24"] = "all";
+RED["matthew/26/25"] = { words: "Thou hast said." };
+RED["matthew/26/26"] = { words: "Take, eat; this is my body." };
+RED["matthew/26/27"] = { words: "Drink ye all of it;" };
+for (let v = 28; v <= 29; v++) RED[`matthew/26/${v}`] = "all";
+RED["matthew/26/31"] = { words: "All ye shall be offended because of me this night: for it is written, I will smite the shepherd, and the sheep of the flock shall be scattered abroad." };
+RED["matthew/26/32"] = "all";
+RED["matthew/26/34"] = { words: "Verily I say unto thee, That this night, before the cock crow, thou shalt deny me thrice." };
+RED["matthew/26/36"] = { words: "Sit ye here, while I go and pray yonder." };
+RED["matthew/26/38"] = { words: "My soul is exceeding sorrowful, even unto death: tarry ye here, and watch with me." };
+RED["matthew/26/39"] = { words: "O my Father, if it be possible, let this cup pass from me: nevertheless not as I will, but as thou wilt." };
+RED["matthew/26/40"] = { words: "What, could ye not watch with me one hour?" };
+RED["matthew/26/41"] = "all";
+RED["matthew/26/42"] = { words: "O my Father, if this cup may not pass away from me, except I drink it, thy will be done." };
+RED["matthew/26/45"] = { words: "Sleep on now, and take your rest: behold, the hour is at hand, and the Son of man is betrayed into the hands of sinners." };
+RED["matthew/26/46"] = "all";
+RED["matthew/26/50"] = { words: "Friend, wherefore art thou come?" };
+RED["matthew/26/52"] = { words: "Put up again thy sword into his place: for all they that take the sword shall perish with the sword." };
+for (let v = 53; v <= 54; v++) RED[`matthew/26/${v}`] = "all";
+RED["matthew/26/55"] = { words: "Are ye come out as against a thief with swords and staves for to take me? I sat daily with you teaching in the temple, and ye laid no hold on me." };
+RED["matthew/26/56"] = { words: "But all this was done, that the scriptures of the prophets might be fulfilled." };
+RED["matthew/26/64"] = { words: "Thou hast said: nevertheless I say unto you, Hereafter shall ye see the Son of man sitting on the right hand of power, and coming in the clouds of heaven." };
+
+// Matthew 27. Verse 46 has two red parts; "that is to say," between them is the narrator's and stays black.
+RED["matthew/27/11"] = { words: "Thou sayest." };
+RED["matthew/27/46"] = { parts: ["Eli, Eli, lama sabachthani?", "My God, my God, why hast thou forsaken me?"] };
+RED["matthew/27/63"] = { words: "After three days I will rise again." };
+
+// Matthew 28.
+RED["matthew/28/10"] = { words: "Be not afraid: go tell my brethren that they go into Galilee, and there shall they see me." };
+RED["matthew/28/18"] = { words: "All power is given unto me in heaven and in earth." };
+RED["matthew/28/19"] = "all";
+RED["matthew/28/20"] = { words: "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world." };
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
