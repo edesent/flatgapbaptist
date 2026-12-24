@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DayDone from "@/components/DayDone";
+import DayTime from "@/components/DayTime";
 import RedLetterToggle from "@/components/RedLetterToggle";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
+import { planDayNotes } from "@/content/plan-notes";
 import { chapterName, loadBible } from "@/lib/bible";
-import { dayLabel } from "@/lib/plan-date";
+import { dayKey, dayLabel } from "@/lib/plan-date";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
 import { chapterHasRed, redSegments } from "@/lib/red-letter";
 import { PLAN_DAYS, buildPlan, partLabel, type PlanDay } from "@/lib/reading-plan";
@@ -78,8 +80,9 @@ export default async function ReadingDayPage({ params }: { params: Params }) {
         </p>
         <h1 className="mt-3 font-display text-[2.4rem] leading-[1.02] md:text-[3.4rem]">{summary}</h1>
         <p className="mt-4 max-w-[40rem] font-sans text-[1.05rem] leading-relaxed text-ink-soft">
-          The reading for {dayLabel(n)}, all together. God’s Word is worth investing time in every day! You will probably need about 15 to 20
-          minutes uninterrupted to read this. Read straight down the page, and check off the button at the end.
+          The reading for {dayLabel(n)}, all together. God’s Word is worth investing time in every day!{" "}
+          <DayTime note={planDayNotes[dayKey(n)] ?? null} dateKey={dayKey(n)} /> Read straight down the page, and check off the button
+          at the end.
         </p>
 
         {hasRed && (
