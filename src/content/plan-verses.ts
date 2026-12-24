@@ -137,6 +137,39 @@ export const planVerseList: string[] = [
   "2 Kings 2:9", // Apr 29: 2 Kings 1-3
   "2 Kings 5:13", // Apr 30: 2 Kings 4-5
 
+  // ---------- May ----------
+  "2 Kings 6:16", // May 1: 2 Kings 6-8
+  "2 Kings 10:31", // May 2: 2 Kings 9-10
+  "2 Kings 13:23", // May 3: 2 Kings 11-13
+  "2 Kings 14:26", // May 4: 2 Kings 14-16
+  "2 Kings 18:5-6", // May 5: 2 Kings 17-18
+  "2 Kings 20:5", // May 6: 2 Kings 19-21
+  "2 Kings 22:2", // May 7: 2 Kings 22-23
+  "2 Kings 24:3-4", // May 8: 2 Kings 24-25
+  "1 Chronicles 4:10", // May 9: 1 Chronicles 1-4
+  "1 Chronicles 5:20", // May 10: 1 Chronicles 5-6
+  "1 Chronicles 9:1", // May 11: 1 Chronicles 7-9
+  "1 Chronicles 10:13", // May 12: 1 Chronicles 10-12
+  "1 Chronicles 16:34", // May 13: 1 Chronicles 13-16
+  "1 Chronicles 19:13", // May 14: 1 Chronicles 17-20
+  "1 Chronicles 22:13", // May 15: 1 Chronicles 21-23
+  "1 Chronicles 27:1", // May 16: 1 Chronicles 24-27
+  "1 Chronicles 28:9", // May 17: 1 Chronicles 28-29
+  "2 Chronicles 2:5", // May 18: 2 Chronicles 1-4
+  "2 Chronicles 7:14", // May 19: 2 Chronicles 5-7
+  "2 Chronicles 9:7", // May 20: 2 Chronicles 8-11
+  "2 Chronicles 15:2", // May 21: 2 Chronicles 12-15
+  "2 Chronicles 16:9", // May 22: 2 Chronicles 16-18
+  "2 Chronicles 20:15", // May 23: 2 Chronicles 19-21
+  "2 Chronicles 24:20", // May 24: 2 Chronicles 22-24
+  "2 Chronicles 25:9", // May 25: 2 Chronicles 25-27
+  "2 Chronicles 29:11", // May 26: 2 Chronicles 28-29
+  "2 Chronicles 32:7-8", // May 27: 2 Chronicles 30-32
+  "2 Chronicles 33:12-13", // May 28: 2 Chronicles 33-34
+  "2 Chronicles 36:23", // May 29: 2 Chronicles 35-36
+  "Ezra 3:11", // May 30: Ezra 1-3
+  "Ezra 6:22", // May 31: Ezra 4-6
+
   // May through November are still to come; those days show a verse from the older general list.
 
   // ---------- December ----------
