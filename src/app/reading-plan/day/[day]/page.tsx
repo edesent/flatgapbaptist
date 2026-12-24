@@ -78,8 +78,9 @@ export default async function ReadingDayPage({ params }: { params: Params }) {
         </p>
         <h1 className="mt-3 font-display text-[2.4rem] leading-[1.02] md:text-[3.4rem]">{summary}</h1>
         <p className="mt-4 max-w-[40rem] font-sans text-[1.05rem] leading-relaxed text-ink-soft">
-          The reading for {dayLabel(n)}, all together. God’s Word is worth investing time in every day! You will probably need about 15 to 20
-          minutes uninterrupted to read this. Read straight down the page, and check off the button at the end.
+          The reading for {dayLabel(n)}, all together. God’s Word is worth investing time in every day!{" "}
+          <DayTime note={planDayNotes[dayKey(n)] ?? null} dateKey={dayKey(n)} /> Read straight down the page, and check off the button
+          at the end.
         </p>
 
         {hasRed && (
