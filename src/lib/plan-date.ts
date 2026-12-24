@@ -58,5 +58,16 @@ export function dayLabel(n: number): string {
   return `${MONTH_NAMES[month]} ${day}`;
 }
 
+/** The date of plan day n as "month-day" with two digits each, like "12-24". The day notes are listed under these. */
+export function dayKey(n: number): string {
+  let month = 0;
+  let day = n;
+  while (month < 11 && day > DAYS_IN_MONTH[month]) {
+    day -= DAYS_IN_MONTH[month];
+    month++;
+  }
+  return `${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
 /** The name the visitor's saved checkmarks are kept under in their own browser. One list per year. */
 export const doneKey = (year: number) => `fgb-reading-done-${year}`;
