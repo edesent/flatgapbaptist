@@ -8,7 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import VerseText from "@/components/VerseText";
 import { chapterName, loadBible } from "@/lib/bible";
-import { dayLabel } from "@/lib/plan-date";
+import { dayKey, dayLabel } from "@/lib/plan-date";
 import { PSALM_TITLES } from "@/lib/psalm-titles";
 import { chapterHasRed, redSegments } from "@/lib/red-letter";
 import { PLAN_DAYS, buildPlan, partLabel, type PlanDay } from "@/lib/reading-plan";
