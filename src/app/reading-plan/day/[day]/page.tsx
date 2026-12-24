@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DayDone from "@/components/DayDone";
+import DayTime from "@/components/DayTime";
 import RedLetterToggle from "@/components/RedLetterToggle";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
