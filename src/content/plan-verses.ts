@@ -170,7 +170,7 @@ export const planVerseList: string[] = [
   "Ezra 3:11", // May 30: Ezra 1-3
   "Ezra 6:22", // May 31: Ezra 4-6
 
-  // May through November are still to come; those days show a verse from the older general list.
+  // June through November are still to come; those days show a verse from the older general list.
 
   // ---------- December ----------
   "2 Corinthians 4:16", // Dec 1: 2 Corinthians 1-4
