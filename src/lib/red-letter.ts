@@ -301,6 +301,34 @@ for (let v = 6; v <= 8; v++) RED[`john/3/${v}`] = "all";
 RED["john/3/10"] = { words: "Art thou a master of Israel, and knowest not these things?" };
 for (let v = 11; v <= 21; v++) RED[`john/3/${v}`] = "all";
 
+// John 4.
+RED["john/4/7"] = { words: "Give me to drink." };
+RED["john/4/10"] = { words: "If thou knewest the gift of God, and who it is that saith to thee, Give me to drink; thou wouldest have asked of him, and he would have given thee living water." };
+RED["john/4/13"] = { words: "Whosoever drinketh of this water shall thirst again:" };
+RED["john/4/14"] = "all";
+RED["john/4/16"] = { words: "Go, call thy husband, and come hither." };
+RED["john/4/17"] = { words: "Thou hast well said, I have no husband:" };
+RED["john/4/18"] = "all";
+RED["john/4/21"] = { words: "Woman, believe me, the hour cometh, when ye shall neither in this mountain, nor yet at Jerusalem, worship the Father." };
+for (let v = 22; v <= 24; v++) RED[`john/4/${v}`] = "all";
+RED["john/4/26"] = { words: "I that speak unto thee am he." };
+RED["john/4/32"] = { words: "I have meat to eat that ye know not of." };
+RED["john/4/34"] = { words: "My meat is to do the will of him that sent me, and to finish his work." };
+for (let v = 35; v <= 38; v++) RED[`john/4/${v}`] = "all";
+RED["john/4/48"] = { words: "Except ye see signs and wonders, ye will not believe." };
+RED["john/4/50"] = { words: "Go thy way; thy son liveth." };
+RED["john/4/53"] = { words: "Thy son liveth" };
+
+// John 5.
+RED["john/5/6"] = { words: "Wilt thou be made whole?" };
+RED["john/5/8"] = { words: "Rise, take up thy bed, and walk." };
+RED["john/5/11"] = { words: "Take up thy bed, and walk." };
+RED["john/5/12"] = { words: "Take up thy bed, and walk?" };
+RED["john/5/14"] = { words: "Behold, thou art made whole: sin no more, lest a worse thing come unto thee." };
+RED["john/5/17"] = { words: "My Father worketh hitherto, and I work." };
+RED["john/5/19"] = { words: "Verily, verily, I say unto you, The Son can do nothing of himself, but what he seeth the Father do: for what things soever he doeth, these also doeth the Son likewise." };
+for (let v = 20; v <= 47; v++) RED[`john/5/${v}`] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
