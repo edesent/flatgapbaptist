@@ -8,4 +8,5 @@
  */
 export const planDayNotes: Record<string, string> = {
   "12-24": "Today’s reading is shorter and should only take about 10 minutes.",
+  "12-25": "Today’s reading is shorter and should only take about 10 minutes.",
 };
