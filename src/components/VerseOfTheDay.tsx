@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import VerseText from "@/components/VerseText";
-import { naturePhotos } from "@/content/nature-photos";
+import { holidayPhotos, naturePhotos } from "@/content/nature-photos";
 import { dailyIndex, easternDayLabel, easternDayNumber, type DailyVerse } from "@/lib/daily-pick";
 import { easternToday, planDayNumber } from "@/lib/plan-date";
 
