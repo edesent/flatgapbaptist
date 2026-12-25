@@ -46,10 +46,12 @@ export default function VerseOfTheDay({ verses, planVerses = [] }: { verses: Dai
   const v = (planDay ? planVerses[planDay - 1] : null) ?? verses[dailyIndex(day, n)];
   if (!v) return null;
   // If today's photo can't be loaded (the photo's own website may be down, or may refuse to share it), the next one in the list is tried, so there is almost always a picture.
-  const photo =
+  const holiday = holidayPhotos[`${String(today.month).padStart(2, "0")}-${String(today.day).padStart(2, "0")}`];
+  const rotation =
     naturePhotos.length > 0 && photoSkip < naturePhotos.length
       ? naturePhotos[(dailyIndex(day, naturePhotos.length) + photoSkip) % naturePhotos.length]
       : null;
+  const photo = holiday && photoSkip === 0 ? holiday : rotation;
 
   return (
     <div className="mt-8 max-w-[40rem]">
