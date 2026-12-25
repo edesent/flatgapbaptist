@@ -31,6 +31,21 @@ const BYSA3 = { license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.or
 const PUBLIC = { license: "Public domain", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" };
 const GOV = { license: "Public domain (U.S. government work)", licenseUrl: "https://www.usa.gov/government-works" };
 
+/**
+ * Special pictures for particular dates, keyed "MM-DD". They repeat every year and
+ * take the place of that day's nature photo, without changing the other days.
+ */
+export const holidayPhotos: Record<string, NaturePhoto> = {
+  "12-25": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/0/05/Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg",
+    alt: "A painting of the Nativity: Mary, Joseph and the shepherds gathered around the baby Jesus in the manger",
+    title: "Adoration of the Shepherds (1622)",
+    credit: "Gerard van Honthorst",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_(1622).jpg",
+    ...PUBLIC,
+  },
+};
+
 export const naturePhotos: NaturePhoto[] = [
   {
     src: "https://live.staticflickr.com/1318/576400077_2187664867_b.jpg",
