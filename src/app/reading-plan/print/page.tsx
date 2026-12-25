@@ -97,7 +97,7 @@ export default async function ReadingPlanPrintPage() {
             your device.
           </p>
           <p className="mt-4 max-w-[40rem] text-[1.1rem] leading-relaxed">
-            <strong>To fold each sheet in half:</strong> print on letter-size paper (8½ by 11 inches) at 100%, which your printer may call
+            <strong>For best results:</strong> print on letter-size paper (8½ by 11 inches) at 100%, which your printer may call
             “Actual size”, and not “Fit to page”. The fold goes straight across the middle, in the gap between the top three months and
             the bottom three.
           </p>
