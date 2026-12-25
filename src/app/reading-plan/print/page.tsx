@@ -111,7 +111,7 @@ export default async function ReadingPlanPrintPage() {
             <div className="half half-top">
               <div className="sheet-title">
                 <h2 className="font-display text-[1.8rem] leading-tight">Flat Gap Baptist Church: Read the Bible in a Year</h2>
-                <p className="mt-1 font-sans text-[0.95rem] text-ink-soft">King James Bible, Genesis to Revelation. {sheet.title}.</p>
+                <p className="mt-1 font-sans text-[0.95rem] text-ink-soft">Read the complete Holy Bible in 365 days, from Genesis to Revelation, in order. {sheet.title}.</p>
               </div>
               {/* Months fill each row from left to right: January, February, March, then April, May, June. */}
               <div className="months mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">{sheet.months.slice(0, 3).map(monthBlock)}</div>
