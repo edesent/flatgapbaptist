@@ -61,8 +61,14 @@ export default function ChurchCalendar() {
     const date = `${y}-${md}`;
     const dow = (blanks + i) % 7;
     const items = [
-      ...(special[d] ? [special[d]] : []),
       ...(dow === 0 ? sundayItems : []),
+      // Wednesdays between the March and November clock changes
+      ...(dow === 3 &&
+      new Date(y, m, d) > new Date(y, 2, nth(y, 2, 0, 2)) &&
+      new Date(y, m, d) < new Date(y, 10, nth(y, 10, 0, 1))
+        ? ["Prayer Meeting 7:00pm"]
+        : []),
+      ...(special[d] ? [special[d]] : []),
       ...(yearly[md] ?? []),
       ...(dated[date] ?? []),
       ...events.filter((e) => e.start === date && e.id !== "guest-preacher-2027-01-31").map((e) => e.title),
