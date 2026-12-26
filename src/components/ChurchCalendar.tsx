@@ -65,7 +65,7 @@ export default function ChurchCalendar() {
       ...(yearly[md] ?? []),
       ...(dow === 0 ? sundayItems : []),
       ...(dated[date] ?? []),
-      ...events.filter((e) => e.start === date).map((e) => e.title),
+      ...events.filter((e) => e.start === date && e.id !== "guest-preacher-2027-01-31").map((e) => e.title),
       ...birthdays.filter(([k]) => k === md).map(([, n]) => `B-day: ${n}`),
       ...anniversaries.filter(([k]) => k === md).map(([, n]) => `Anv: ${n}`),
     ];
