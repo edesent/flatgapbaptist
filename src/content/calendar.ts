@@ -33,4 +33,13 @@ export const birthdays: [string, string][] = [
 export const anniversaries: [string, string][] = [
   ["01-14", "Holli & Jerry K"],
   ["01-14", "Matthew & Amberly L"],
+  ["03-15", "Becky F"],
+  ["04-15", "Jack & Jenny H"],
+  ["05-21", "Eric & Lisa L"], ["05-28", "Harold & Marlene S"],
+  ["06-01", "Bannie & Miranda B"], ["06-30", "Jim & Debbie M"],
+  ["07-17", "Allen & Stephanie S"], ["07-20", "Tim & Carla S"],
+  ["08-06", "Tony & Teresa H"], ["08-24", "Gary & Sue F"],
+  ["09-12", "Chris & Melissa D"], ["09-13", "Tarasen C"], ["09-14", "Josh & Kaylee L"],
+  ["11-15", "Phillip & Paula H"],
+  ["12-07", "James & Anita C"], ["12-19", "Harold & Andrea H"], ["12-24", "Roger & Dianne A"],
 ];
