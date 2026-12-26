@@ -62,8 +62,8 @@ export default function ChurchCalendar() {
     const dow = (blanks + i) % 7;
     const items = [
       ...(special[d] ? [special[d]] : []),
-      ...(yearly[md] ?? []),
       ...(dow === 0 ? sundayItems : []),
+      ...(yearly[md] ?? []),
       ...(dated[date] ?? []),
       ...events.filter((e) => e.start === date && e.id !== "guest-preacher-2027-01-31").map((e) => e.title),
       ...birthdays.filter(([k]) => k === md).map(([, n]) => `B-day: ${n}`),
