@@ -66,8 +66,8 @@ export default function ChurchCalendar() {
       ...(dow === 0 ? sundayItems : []),
       ...(dated[date] ?? []),
       ...events.filter((e) => e.start === date).map((e) => e.title),
-      ...birthdays.filter(([k]) => k === md).map(([, n]) => `Birthday: ${n}`),
-      ...anniversaries.filter(([k]) => k === md).map(([, n]) => `Anniversary: ${n}`),
+      ...birthdays.filter(([k]) => k === md).map(([, n]) => `B-day: ${n}`),
+      ...anniversaries.filter(([k]) => k === md).map(([, n]) => `Anv: ${n}`),
     ];
     return { d, dow, items };
   });
