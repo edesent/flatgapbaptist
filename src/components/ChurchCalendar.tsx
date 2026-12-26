@@ -86,10 +86,10 @@ export default function ChurchCalendar() {
           body,body :has(#cal){margin:0!important;padding:0!important;min-height:0!important}
           #cal,#cal *{color:#000}
           #cal{width:100%;break-inside:avoid}
-          #cal h1{font-size:18pt;line-height:1.1;margin:0}
+          #cal h2{font-size:18pt;line-height:1.1;margin:0}
           #cal .cal-tools{display:none}
           .cal-grid{display:grid}
-          .cal-grid>div{min-height:.85in;font-size:10pt;line-height:1.15;padding:2px 3px;break-inside:avoid}
+          .cal-grid>div{min-height:${Math.ceil((blanks + days.length) / 7) > 5 ? "1.08in" : "1.3in"};font-size:10pt;line-height:1.15;padding:2px 3px;break-inside:avoid}
           .cal-grid>.cal-head{min-height:0}
           .cal-list{display:none}
         }
