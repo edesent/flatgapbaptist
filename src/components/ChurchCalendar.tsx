@@ -24,7 +24,7 @@ function holidays(y: number, m: number): Record<number, string> {
   const add = (month: number, day: number, name: string) => {
     if (month === m) out[day] = name;
   };
-  add(0, nth(y, 0, 1, 3), "Martin Luther King Jr. Day");
+  add(0, nth(y, 0, 1, 3), "MLK Day");
   add(1, nth(y, 1, 1, 3), "Presidents Day");
   const friday = new Date(y, easterMonth, easter - 2);
   add(friday.getMonth(), friday.getDate(), "Good Friday");
