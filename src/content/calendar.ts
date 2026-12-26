@@ -1,11 +1,11 @@
 /** The church calendar. Ask Claude to add, change or remove anything here. */
 
 /** Every Sunday. */
-export const sundayItems = ["Sunday School 9:30am", "Worship 11:00am"];
+export const sundayItems = ["SS 9:30am", "Worship 11:00am"];
 
 /** One-time dates, "YYYY-MM-DD". */
 export const dated: Record<string, string[]> = {
-  "2027-01-31": ["Special speaker/singer: Parker Estep preaching"],
+  "2027-01-31": ["Parker Estep preaching"],
 };
 
 /** Every year, "MM-DD". */
