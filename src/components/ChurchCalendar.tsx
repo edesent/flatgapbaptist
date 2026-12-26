@@ -95,7 +95,7 @@ export default function ChurchCalendar() {
         }
       `}</style>
 
-      <h1 className="text-center text-3xl font-bold">{title}</h1>
+      <h2 className="text-center font-display text-3xl">{title}</h2>
       <p className="mb-2 text-center">Flat Gap Baptist Church</p>
 
       <div className="cal-tools mb-4 flex flex-wrap justify-center gap-3">
