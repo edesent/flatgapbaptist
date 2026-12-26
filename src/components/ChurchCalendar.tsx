@@ -81,13 +81,17 @@ export default function ChurchCalendar() {
         .cal-list{display:none}
         @media screen and (max-width:700px){.cal-grid{display:none}.cal-list{display:block}}
         @media print{
-          @page{size:letter landscape;margin:.25in}
-          body *{visibility:hidden}
-          #cal,#cal *{visibility:visible;color:#000}
-          #cal{position:absolute;left:0;top:0;width:100%}
+          @page{size:letter landscape;margin:.3in}
+          body *:not(:has(#cal)):not(#cal):not(#cal *){display:none!important}
+          body,body :has(#cal){margin:0!important;padding:0!important;min-height:0!important}
+          #cal,#cal *{color:#000}
+          #cal{width:100%;break-inside:avoid}
+          #cal h1{font-size:18pt;line-height:1.1;margin:0}
           #cal .cal-tools{display:none}
-          .cal-grid>div{min-height:1.15in;font-size:10pt;padding:2px 3px;break-inside:avoid}
+          .cal-grid{display:grid}
+          .cal-grid>div{min-height:.85in;font-size:10pt;line-height:1.15;padding:2px 3px;break-inside:avoid}
           .cal-grid>.cal-head{min-height:0}
+          .cal-list{display:none}
         }
       `}</style>
 
