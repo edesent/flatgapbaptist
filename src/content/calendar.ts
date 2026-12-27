@@ -39,7 +39,7 @@ export const anniversaries: [string, string][] = [
   ["06-01", "Bannie & Miranda B"], ["06-30", "Jim & Debbie M"],
   ["07-17", "Allen & Stephanie S"], ["07-20", "Tim & Carla S"],
   ["08-06", "Tony & Teresa H"], ["08-24", "Gary & Sue F"],
-  ["09-12", "Chris & Melissa D"], ["09-13", "Tarasen C"], ["09-14", "Josh & Kaylee L"],
+  ["09-12", "Chris & Melissa D"], ["09-13", "Tarasen & Guy C"], ["09-14", "Josh & Kaylee L"],
   ["11-15", "Phillip & Paula H"],
   ["12-07", "James & Anita C"], ["12-19", "Harold & Andrea H"], ["12-24", "Roger & Dianne A"],
 ];
