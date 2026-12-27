@@ -84,8 +84,12 @@ export default function ChurchCalendar() {
         .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid;border-left:1px solid}
         .cal-grid>div{border-right:1px solid;border-bottom:1px solid;padding:4px;min-height:6rem;font-size:.9rem;line-height:1.25}
         .cal-grid>.cal-head{min-height:0;font-weight:700;text-align:center}
-        .cal-list{display:none}
-        @media screen and (max-width:700px){.cal-grid{display:none}.cal-list{display:block}}
+        .cal-list,.cal-hint{display:none}
+        @media screen and (max-width:700px){
+          .cal-scroll{overflow-x:auto}
+          .cal-grid{min-width:44rem}
+          .cal-hint{display:block}
+        }
         @media print{
           @page{size:letter landscape;margin:.3in}
           body *:not(:has(#cal)):not(#cal):not(#cal *){display:none!important}
@@ -116,6 +120,8 @@ export default function ChurchCalendar() {
         </button>
       </div>
 
+      <p className="cal-hint mb-2 text-center">Slide the calendar sideways to see the whole week.</p>
+      <div className="cal-scroll">
       <div className="cal-grid">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((n) => (
           <div key={n} className="cal-head">{n}</div>
@@ -131,6 +137,7 @@ export default function ChurchCalendar() {
             ))}
           </div>
         ))}
+      </div>
       </div>
 
       <ul className="cal-list space-y-3">
