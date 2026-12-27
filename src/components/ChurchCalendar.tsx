@@ -138,6 +138,7 @@ export default function ChurchCalendar() {
           </div>
         ))}
       </div>
+      </div>
 
       <ul className="cal-list space-y-3">
         {days.filter((x) => x.items.length).map(({ d, dow, items }) => (
