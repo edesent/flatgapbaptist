@@ -120,6 +120,8 @@ export default function ChurchCalendar() {
         </button>
       </div>
 
+      <p className="cal-hint mb-2 text-center">Slide the calendar sideways to see the whole week.</p>
+      <div className="cal-scroll">
       <div className="cal-grid">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((n) => (
           <div key={n} className="cal-head">{n}</div>
