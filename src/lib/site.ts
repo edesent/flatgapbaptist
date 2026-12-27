@@ -220,6 +220,7 @@ export const nav: NavItem[] = [
     children: [
       { href: "/pastor", label: "Our Pastor" },
       { href: "/history", label: "Church History" },
+      { href: "/calendar", label: "Church Calendar" },
     ],
   },
   { href: "/gallery", label: "Photo Gallery", short: "Photos", phone: true },
