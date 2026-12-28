@@ -44,7 +44,7 @@ const PRINT_CSS = `
   .months { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; column-gap: 14pt !important; row-gap: 0 !important; margin: 0 !important; }
   .month h3 { height: 13pt; margin: 0 !important; font-size: 10pt !important; line-height: 13pt !important; box-sizing: border-box; border-bottom: 1.5pt solid #000 !important; }
   .month ul { margin: 0 !important; padding: 0 !important; }
-  .month li { display: flex !important; gap: 3pt !important; height: 9.5pt; box-sizing: border-box; margin: 0 !important; padding: 0 !important; font-size: 8pt !important; line-height: 9pt !important; white-space: nowrap; overflow: hidden; border-bottom: 0.4pt solid #bbb !important; }
+  .month li { display: flex !important; gap: 3pt !important; height: 10pt; box-sizing: border-box; margin: 0 !important; padding: 0 !important; font-size: 8pt !important; line-height: 9.5pt !important; white-space: nowrap; overflow: hidden; border-bottom: 0.4pt solid #bbb !important; }
   .month li .num { width: 11pt !important; text-align: right; flex-shrink: 0; }
 }
 `;
