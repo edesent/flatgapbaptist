@@ -37,7 +37,7 @@ const PRINT_CSS = `
   .sheet:last-child { break-after: auto; }
   .half { box-sizing: border-box; overflow: hidden; margin: 0 !important; }
   .half-top { height: 5in; }
-  .half-bottom { height: 4.95in; padding-top: 18pt; }
+  .half-bottom { height: 4.95in; padding-top: 18pt; border-top: 0.75pt dotted #999; }
   .sheet-title { height: 24pt; margin: 0 0 3pt !important; overflow: hidden; }
   .sheet-title h2 { font-size: 12pt !important; line-height: 14pt !important; margin: 0 !important; }
   .sheet-title p { font-size: 8pt !important; line-height: 10pt !important; margin: 0 !important; }
