@@ -163,7 +163,9 @@ export default async function ReadingDayPage({ params }: { params: Params }) {
               Day after: {dayLabel(n + 1)} →
             </Link>
           ) : (
-            <span />
+            <Link href="/reading-plan/day/1" className="link text-right">
+              Day after: {dayLabel(1)} →
+            </Link>
           )}
         </nav>
       </section>
