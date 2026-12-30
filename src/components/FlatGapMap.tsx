@@ -52,15 +52,38 @@ function Label({ x, y, children, size = 22, anchor = "start", weight = 600, colo
   );
 }
 
+const DRIVE = "L577.8 650.7 L590.4 638.7 L661.5 580.3 L634.3 554.6";
+
+// The highlighted way in, for towns that don't come up KY 689 from the south.
+const fromEast =
+  "M1010.5 929.7 L983 913.7 L941.5 895.1 L916.2 885.8 L878.6 867.3 L868.2 859.1 L844.6 835.4 L826.1 821.5 L804.9 808.5 L759.4 783.5 L659.6 723 L626.7 698.7 " +
+  DRIVE;
+const fromNorth =
+  "M550.5 278.6 L550.9 289.3 L555.4 321 L555.8 331.7 L554.7 342.3 L549.4 363.9 L532.9 419 L527 441.6 L518.1 485.3 L516 499.6 L516.3 509.5 L519.3 523.3 L534.3 554.9 L536.4 570.4 L533.2 595.5 L534.5 602.8 L538 610 L546.1 619.4 " +
+  DRIVE;
+
 export default function FlatGapMap() {
   const [cx, cy] = map.church;
   const [sx, sy] = map.school;
+  const [town, setTown] = useState("Paintsville");
+
+  useEffect(() => {
+    const onToggle = (e: Event) => {
+      const el = e.target as HTMLDetailsElement;
+      if (el.open && el.dataset.from) setTown(el.dataset.from);
+    };
+    document.addEventListener("toggle", onToggle, true);
+    return () => document.removeEventListener("toggle", onToggle, true);
+  }, []);
+
+  const side = town === "Martha" ? "north" : town === "Blaine" || town === "Louisa" ? "east" : "south";
+  const route = side === "north" ? fromNorth : side === "east" ? fromEast : map.route;
   return (
     <svg
       viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
       className="block h-auto w-full"
       role="img"
-      aria-label="Map of Flat Gap: KY 689 comes up from the south and ends at KY 1092; turn left, then right onto Flat Gap Drive, and the church is on the left near Flat Gap Elementary."
+      aria-label={`Map of Flat Gap showing the way from ${town} to the church on Flat Gap Drive.`}
     >
       <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill="var(--paper)" />
       <image href="/map/flat-gap.svg" x={0} y={0} width={map.VW} height={map.VH} />
