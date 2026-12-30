@@ -119,9 +119,21 @@ export default function FlatGapMap() {
         75 Flat Gap Drive
       </Label>
 
-      <Label x={515} y={1140} size={27} color="var(--brick)" weight={700}>
-        {"From Paintsville and KY 172 ↓"}
-      </Label>
+      {side === "south" && (
+        <Label x={515} y={1140} size={27} color="var(--brick)" weight={700}>
+          {`From ${town} and KY 172 ↓`}
+        </Label>
+      )}
+      {side === "east" && (
+        <Label x={995} y={965} size={27} color="var(--brick)" weight={700} anchor="end">
+          {`From ${town} and KY 201 →`}
+        </Label>
+      )}
+      {side === "north" && (
+        <Label x={595} y={335} size={27} color="var(--brick)" weight={700}>
+          {"↑ From Martha"}
+        </Label>
+      )}
     </svg>
   );
 }
