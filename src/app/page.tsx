@@ -322,7 +322,7 @@ export default async function Home() {
             </address>
             <div className="mt-8 divide-y divide-rule border-y border-rule">
               {routes.map((r, i) => (
-                <details key={r.from} open={i === 0} className="py-3">
+                <details key={r.from} name="town" data-from={r.from} open={i === 0} className="py-3">
                   <summary className="flex cursor-pointer list-none items-baseline gap-3 font-sans text-[1.05rem] font-bold [&::-webkit-details-marker]:hidden">
                     <span aria-hidden="true" className="text-brick">
                       ▾
