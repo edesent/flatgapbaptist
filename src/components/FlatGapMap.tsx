@@ -79,8 +79,8 @@ export default function FlatGapMap() {
       <Label x={sx - 16} y={sy - 4} size={26} anchor="end">Flat Gap</Label>
       <Label x={sx - 16} y={sy + 24} size={26} anchor="end">Elementary</Label>
 
-      <circle cx={602} cy={675} r={9} fill="var(--ink-soft)" />
-      <Label x={586} y={683} size={26} anchor="end">Wildcat Grocery</Label>
+      <circle cx={618} cy={659} r={9} fill="var(--ink-soft)" />
+      <Label x={634} y={668} size={26}>Wildcat Grocery</Label>
 
       <g transform={`translate(${cx} ${cy})`}>
         <circle r={30} fill="var(--brick)" opacity={0.18} />
