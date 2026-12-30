@@ -89,6 +89,13 @@ export default function VerseOfTheDay({ verses, planVerses = [] }: { verses: Dai
           </figcaption>
         </figure>
       )}
+      {planDay && (
+        <p className="mt-6 font-sans font-semibold">
+          <Link href={`/reading-plan/day/${planDay}`} className="link">
+            Read today’s Bible reading →
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
