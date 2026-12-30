@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { map } from "@/lib/art/map";
 
 /**
