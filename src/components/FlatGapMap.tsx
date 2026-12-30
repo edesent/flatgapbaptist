@@ -91,7 +91,7 @@ export default function FlatGapMap() {
       <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill="var(--paper)" />
       <image href="/map/flat-gap.svg" x={0} y={0} width={map.VW} height={map.VH} />
 
-      <path d={map.route} fill="none" stroke="var(--brick)" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 14" />
+      <path d={route} fill="none" stroke="var(--brick)" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 14" />
 
       <Label x={730} y={850} rotate={33} italic size={28} color="var(--creek)" weight={500}>
         Lower Laurel Creek
