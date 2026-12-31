@@ -329,6 +329,32 @@ RED["john/5/17"] = { words: "My Father worketh hitherto, and I work." };
 RED["john/5/19"] = { words: "Verily, verily, I say unto you, The Son can do nothing of himself, but what he seeth the Father do: for what things soever he doeth, these also doeth the Son likewise." };
 for (let v = 20; v <= 47; v++) RED[`john/5/${v}`] = "all";
 
+// John 6.
+RED["john/6/5"] = { words: "Whence shall we buy bread, that these may eat?" };
+RED["john/6/10"] = { words: "Make the men sit down." };
+RED["john/6/12"] = { words: "Gather up the fragments that remain, that nothing be lost." };
+RED["john/6/20"] = { words: "It is I; be not afraid." };
+RED["john/6/26"] = { words: "Verily, verily, I say unto you, Ye seek me, not because ye saw the miracles, but because ye did eat of the loaves, and were filled." };
+RED["john/6/27"] = "all";
+RED["john/6/29"] = { words: "This is the work of God, that ye believe on him whom he hath sent." };
+RED["john/6/32"] = { words: "Verily, verily, I say unto you, Moses gave you not that bread from heaven; but my Father giveth you the true bread from heaven." };
+RED["john/6/33"] = "all";
+RED["john/6/35"] = { words: "I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst." };
+for (let v = 36; v <= 40; v++) RED[`john/6/${v}`] = "all";
+RED["john/6/41"] = { words: "I am the bread which came down from heaven." };
+RED["john/6/42"] = { words: "I came down from heaven" };
+RED["john/6/43"] = { words: "Murmur not among yourselves." };
+for (let v = 44; v <= 51; v++) RED[`john/6/${v}`] = "all";
+RED["john/6/53"] = { words: "Verily, verily, I say unto you, Except ye eat the flesh of the Son of man, and drink his blood, ye have no life in you." };
+for (let v = 54; v <= 58; v++) RED[`john/6/${v}`] = "all";
+RED["john/6/61"] = { words: "Doth this offend you?" };
+RED["john/6/62"] = "all";
+RED["john/6/63"] = "all";
+RED["john/6/64"] = { words: "But there are some of you that believe not." };
+RED["john/6/65"] = { words: "Therefore said I unto you, that no man can come unto me, except it were given unto him of my Father." };
+RED["john/6/67"] = { words: "Will ye also go away?" };
+RED["john/6/70"] = { words: "Have not I chosen you twelve, and one of you is a devil?" };
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
