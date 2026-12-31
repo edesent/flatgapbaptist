@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { map } from "@/lib/art/map";
 
 /**
@@ -52,20 +55,43 @@ function Label({ x, y, children, size = 22, anchor = "start", weight = 600, colo
   );
 }
 
+const DRIVE = "L577.8 650.7 L590.4 638.7 L661.5 580.3 L634.3 554.6";
+
+// The highlighted way in, for towns that don't come up KY 689 from the south.
+const fromEast =
+  "M1010.5 929.7 L983 913.7 L941.5 895.1 L916.2 885.8 L878.6 867.3 L868.2 859.1 L844.6 835.4 L826.1 821.5 L804.9 808.5 L759.4 783.5 L659.6 723 L626.7 698.7 " +
+  DRIVE;
+const fromWest =
+  "M194.8 528.1 L253.9 546.6 L275 551.4 L300.9 559.8 L380.9 588.8 L394.2 595.5 L497.7 631.3 L514.2 635.5 L524.5 636.2 L542.9 632.1 L549.2 630 L553.8 627 " +
+  DRIVE;
+
 export default function FlatGapMap() {
   const [cx, cy] = map.church;
   const [sx, sy] = map.school;
+  const [town, setTown] = useState("Paintsville");
+
+  useEffect(() => {
+    const onToggle = (e: Event) => {
+      const el = e.target as HTMLDetailsElement;
+      if (el.open && el.dataset.from) setTown(el.dataset.from);
+    };
+    document.addEventListener("toggle", onToggle, true);
+    return () => document.removeEventListener("toggle", onToggle, true);
+  }, []);
+
+  const side = town === "Martha" ? "west" : town === "Blaine" || town === "Louisa" ? "east" : "south";
+  const route = side === "west" ? fromWest : side === "east" ? fromEast : map.route;
   return (
     <svg
       viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
       className="block h-auto w-full"
       role="img"
-      aria-label="Map of Flat Gap: KY 689 comes up from the south and ends at KY 1092; turn left, then right onto Flat Gap Drive, and the church is on the left near Flat Gap Elementary."
+      aria-label={`Map of Flat Gap showing the way from ${town} to the church on Flat Gap Drive.`}
     >
       <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} fill="var(--paper)" />
       <image href="/map/flat-gap.svg" x={0} y={0} width={map.VW} height={map.VH} />
 
-      <path d={map.route} fill="none" stroke="var(--brick)" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 14" />
+      <path d={route} fill="none" stroke="var(--brick)" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 14" />
 
       <Label x={730} y={850} rotate={33} italic size={28} color="var(--creek)" weight={500}>
         Lower Laurel Creek
@@ -93,9 +119,21 @@ export default function FlatGapMap() {
         75 Flat Gap Drive
       </Label>
 
-      <Label x={515} y={1140} size={27} color="var(--brick)" weight={700}>
-        {"From Paintsville and KY 172 ↓"}
-      </Label>
+      {side === "south" && (
+        <Label x={515} y={1140} size={27} color="var(--brick)" weight={700}>
+          {`From ${town} and KY 172 ↓`}
+        </Label>
+      )}
+      {side === "east" && (
+        <Label x={995} y={965} size={27} color="var(--brick)" weight={700} anchor="end">
+          {`From ${town} and KY 201 →`}
+        </Label>
+      )}
+      {side === "west" && (
+        <Label x={265} y={525} size={27} color="var(--brick)" weight={700}>
+          {"← From Martha"}
+        </Label>
+      )}
     </svg>
   );
 }
