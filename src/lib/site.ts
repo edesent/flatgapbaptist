@@ -229,7 +229,7 @@ export const nav: NavItem[] = [
     label: "Study",
     short: "Study",
     children: [
-      { href: "/blog", label: "Blog" },
+      { href: "/blog", label: "From the Pastor’s Pen" },
       { href: "/devotional", label: "Daily Devotional" },
       { href: "/bible", label: "King James Bible" },
       { href: "/reading-plan", label: "Read the Bible in a Year" },
