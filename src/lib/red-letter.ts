@@ -355,6 +355,21 @@ RED["john/6/65"] = { words: "Therefore said I unto you, that no man can come unt
 RED["john/6/67"] = { words: "Will ye also go away?" };
 RED["john/6/70"] = { words: "Have not I chosen you twelve, and one of you is a devil?" };
 
+// John 7.
+RED["john/7/6"] = { words: "My time is not yet come: but your time is alway ready." };
+for (let v = 7; v <= 8; v++) RED[`john/7/${v}`] = "all";
+RED["john/7/16"] = { words: "My doctrine is not mine, but his that sent me." };
+for (let v = 17; v <= 19; v++) RED[`john/7/${v}`] = "all";
+RED["john/7/21"] = { words: "I have done one work, and ye all marvel." };
+for (let v = 22; v <= 24; v++) RED[`john/7/${v}`] = "all";
+RED["john/7/28"] = { words: "Ye both know me, and ye know whence I am: and I am not come of myself, but he that sent me is true, whom ye know not." };
+RED["john/7/29"] = "all";
+RED["john/7/33"] = { words: "Yet a little while am I with you, and then I go unto him that sent me." };
+RED["john/7/34"] = "all";
+RED["john/7/36"] = { words: "Ye shall seek me, and shall not find me: and where I am, thither ye cannot come?" };
+RED["john/7/37"] = { words: "If any man thirst, let him come unto me, and drink." };
+RED["john/7/38"] = "all";
+
 /** Like splitRed, but returns the verse as a list of pieces, each marked red or black. Handles verses with two or more red parts. Returns null when the verse has no red. */
 export function redSegments(key: string, text: string): { text: string; red: boolean }[] | null {
   const rule = RED[key];
