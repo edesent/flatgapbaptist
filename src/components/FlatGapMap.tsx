@@ -129,9 +129,9 @@ export default function FlatGapMap() {
           {`From ${town} and KY 201 →`}
         </Label>
       )}
-      {side === "north" && (
-        <Label x={595} y={335} size={27} color="var(--brick)" weight={700}>
-          {"↑ From Martha"}
+      {side === "west" && (
+        <Label x={265} y={525} size={27} color="var(--brick)" weight={700}>
+          {"← From Martha"}
         </Label>
       )}
     </svg>
