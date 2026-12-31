@@ -79,8 +79,8 @@ export default function FlatGapMap() {
     return () => document.removeEventListener("toggle", onToggle, true);
   }, []);
 
-  const side = town === "Martha" ? "north" : town === "Blaine" || town === "Louisa" ? "east" : "south";
-  const route = side === "north" ? fromNorth : side === "east" ? fromEast : map.route;
+  const side = town === "Martha" ? "west" : town === "Blaine" || town === "Louisa" ? "east" : "south";
+  const route = side === "west" ? fromWest : side === "east" ? fromEast : map.route;
   return (
     <svg
       viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
